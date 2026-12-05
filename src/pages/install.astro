@@ -166,6 +166,54 @@ services:
       - /srv/media:/data
 `;
 
+const extras = `
+# Add to the services: in the full-stack file. Take only the ones you want.
+
+  morse:
+    <<: *pulse-client
+    image: ghcr.io/beacon-stack/morse:latest
+    container_name: morse
+    restart: unless-stopped
+    ports: ["8585:8585"]
+    environment:
+      TZ: UTC
+      MORSE_MEDIA_ROOTS: /data
+      MORSE_PULSE_URL: http://pulse:9696
+      MORSE_PULSE_API_KEY: \${BEACON_API_KEY}
+      ADVERTISE_HOST: morse         # Pilot reaches Morse here
+    volumes:
+      - /opt/beacon/morse:/config
+      - /srv/media:/data            # subtitles are saved next to the videos
+
+  hail:
+    <<: *pulse-client
+    image: ghcr.io/beacon-stack/hail:latest
+    container_name: hail
+    restart: unless-stopped
+    ports: ["8686:8686"]
+    environment:
+      TZ: UTC
+      HAIL_PULSE_URL: http://pulse:9696
+      HAIL_PULSE_API_KEY: \${BEACON_API_KEY}
+      ADVERTISE_HOST: hail
+    volumes:
+      - /opt/beacon/hail:/config    # no media folder needed
+
+  ledger:
+    <<: *pulse-client
+    image: ghcr.io/beacon-stack/ledger:latest
+    container_name: ledger
+    restart: unless-stopped
+    ports: ["8787:8787"]
+    environment:
+      TZ: UTC
+      LEDGER_PULSE_URL: http://pulse:9696
+      LEDGER_PULSE_API_KEY: \${BEACON_API_KEY}
+      ADVERTISE_HOST: ledger
+    volumes:
+      - /opt/beacon/ledger:/config  # no media folder needed
+`;
+
 const vpn = `
 # Changes to the full-stack file to send Haul's traffic through a VPN.
 # Gluetun supports 30+ providers: https://github.com/qdm12/gluetun-wiki
@@ -269,6 +317,9 @@ include:
   - haul/docker-compose.yml
   # - prism/docker-compose.yml   # add apps as you go
   # - pulse/docker-compose.yml
+  # - morse/docker-compose.yml
+  # - hail/docker-compose.yml
+  # - ledger/docker-compose.yml
 `;
 
 const separate = `
@@ -304,6 +355,9 @@ PULSE_SERVER_EXTERNAL_URL: http://192.168.1.10:9696
           <a href="https://github.com/beacon-stack/prism/blob/main/docker/docker-compose.yml" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Prism</a>
           <a href="https://github.com/beacon-stack/haul/blob/main/docker/docker-compose.yml" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Haul</a>
           <a href="https://github.com/beacon-stack/pulse/blob/main/docker-compose.yml" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Pulse</a>
+          <a href="https://github.com/beacon-stack/morse/blob/main/docker/docker-compose.yml" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Morse</a>
+          <a href="https://github.com/beacon-stack/hail/blob/main/docker/docker-compose.yml" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Hail</a>
+          <a href="https://github.com/beacon-stack/ledger/blob/main/docker/docker-compose.yml" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Ledger</a>
         </div>
         <p class="install-note">Each link is that app's standalone compose file.</p>
         <p class="install-note">
@@ -444,8 +498,38 @@ PULSE_SERVER_EXTERNAL_URL: http://192.168.1.10:9696
     </div>
   </section>
 
+  <!-- Subtitles, requests, watch history -->
+  <section class="section section--alt" id="extras">
+    <div class="container narrow">
+      <div class="section-header reveal">
+        <p class="section-label">Adding to example 3</p>
+        <h2 class="section-heading">Subtitles, requests and watch history</h2>
+        <p class="section-lead">
+          <a href="/morse" class="text-link">Morse</a>, <a href="/hail" class="text-link">Hail</a> and
+          <a href="/ledger" class="text-link">Ledger</a> are separate apps in early development.
+          Add any of them to the full stack with the same key.
+        </p>
+      </div>
+      <div class="terminal reveal">
+        <div class="terminal-bar">
+          <span class="terminal-dot terminal-dot--red"></span>
+          <span class="terminal-dot terminal-dot--yellow"></span>
+          <span class="terminal-dot terminal-dot--green"></span>
+          <span class="terminal-title">docker-compose.yml (additions)</span>
+          <button class="terminal-copy-btn" type="button">Copy</button>
+        </div>
+        <pre class="terminal-body" set:html={hl(extras)}></pre>
+      </div>
+      <ul class="points reveal">
+        <li><strong>Morse</strong> (<code>:8585</code>) gets the same <code>/data</code> folder as Pilot and Prism. Pilot finds it through Pulse and asks for subtitles after each import. Nothing is downloaded automatically until you create a language profile; see the <a href="/morse#install" class="text-link">Morse page</a>.</li>
+        <li><strong>Hail</strong> (<code>:8686</code>) needs Pulse, to find Prism and Pilot. From a device on your network, sign in with the Plex account that owns your server; that sets it up.</li>
+        <li><strong>Ledger</strong> (<code>:8787</code>) also runs without Pulse. Enter your Plex server's address and the owner's token under Settings → Media Server.</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- Example 4 -->
-  <section class="section section--alt" id="vpn">
+  <section class="section" id="vpn">
     <div class="container narrow">
       <div class="section-header reveal">
         <p class="section-label">Example 4</p>
@@ -479,7 +563,7 @@ PULSE_SERVER_EXTERNAL_URL: http://192.168.1.10:9696
   </section>
 
   <!-- Include -->
-  <section class="section" id="include">
+  <section class="section section--alt" id="include">
     <div class="container narrow">
       <div class="section-header reveal">
         <p class="section-label">Combining the apps' own files</p>
@@ -511,7 +595,7 @@ PULSE_SERVER_EXTERNAL_URL: http://192.168.1.10:9696
   </section>
 
   <!-- Separate projects -->
-  <section class="section section--alt" id="separate">
+  <section class="section" id="separate">
     <div class="container narrow">
       <div class="section-header reveal">
         <p class="section-label">Mixing and matching</p>

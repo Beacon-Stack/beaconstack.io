@@ -32,8 +32,9 @@ import Base from '../layouts/Base.astro';
         <p class="hero-sub">
           TV, movies, and BitTorrent — each app works standalone, and all
           three share indexers, quality profiles, download clients, and
-          media-handling settings through Pulse when you want them to. Every app
-          ships its own compose file: run one, or all four.
+          media-handling settings through Pulse when you want them to. Around
+          them: subtitles, requests, and watch history. Every app ships its own
+          compose file: run one, or all seven.
         </p>
 
         <!-- CTA buttons -->
@@ -76,7 +77,7 @@ import Base from '../layouts/Base.astro';
     <div class="container">
       <div class="stats-strip">
         <div class="stat-item">
-          <span class="stat-value">4</span>
+          <span class="stat-value">7</span>
           <span class="stat-label">apps in the stack</span>
         </div>
         <div class="stat-divider" aria-hidden="true"></div>
@@ -94,13 +95,13 @@ import Base from '../layouts/Base.astro';
   </section>
 
   <!-- ═══════════════════════════════════════════════
-       WHAT'S IN THE STACK — 4-card grid
+       WHAT'S IN THE STACK — the core four, then the three around the library
   ═══════════════════════════════════════════════ -->
   <section class="stack-section" id="what-is-the-stack">
     <div class="container">
       <div class="section-header reveal">
         <p class="section-label">The stack</p>
-        <h2 class="section-heading">Four apps, one config layer</h2>
+        <h2 class="section-heading">Seven apps, one config layer</h2>
         <p class="section-lead">
           Pilot, Prism, and Haul each run independently with local configuration.
           Pulse is the hub that lets all three share one indexer list (the search
@@ -209,6 +210,72 @@ import Base from '../layouts/Base.astro';
           <span class="app-link">Deep dive &rarr;</span>
         </a>
 
+      </div>
+
+      <div class="section-header section-header--sub reveal">
+        <h3 class="stack-subheading">Around the library</h3>
+        <p class="section-lead">
+          Three newer apps for what happens around the library: subtitles, requests from the
+          people you share with, and a record of what gets watched. All three are in early
+          development; each page says what works today.
+        </p>
+      </div>
+
+      <div class="app-grid app-grid--three">
+        <a href="/morse" class="app-card reveal">
+          <div class="app-card-header">
+            <div class="icon-chip">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2" ry="2"/><line x1="6" y1="14" x2="10" y2="14"/><line x1="13" y1="14" x2="18" y2="14"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="app-name">Morse</h3>
+              <span class="app-role">Subtitles</span>
+            </div>
+          </div>
+          <p class="app-desc">
+            Finds subtitles for your videos, saves them next to each file, and keeps looking for the ones it could not find yet. Pilot asks it after every import.
+          </p>
+          <span class="app-port">:8585</span>
+          <span class="app-link">Deep dive &rarr;</span>
+        </a>
+        <a href="/hail" class="app-card reveal">
+          <div class="app-card-header">
+            <div class="icon-chip">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="app-name">Hail</h3>
+              <span class="app-role">Requests</span>
+            </div>
+          </div>
+          <p class="app-desc">
+            Where the people who watch your Plex library ask for movies and shows. They sign in with Plex; you approve; Prism and Pilot fetch it.
+          </p>
+          <span class="app-port">:8686</span>
+          <span class="app-link">Deep dive &rarr;</span>
+        </a>
+        <a href="/ledger" class="app-card reveal">
+          <div class="app-card-header">
+            <div class="icon-chip">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="app-name">Ledger</h3>
+              <span class="app-role">Watch history</span>
+            </div>
+          </div>
+          <p class="app-desc">
+            Reads the play history from your Plex server and keeps its own record: who watched which movie or episode, when, and on what.
+          </p>
+          <span class="app-port">:8787</span>
+          <span class="app-link">Deep dive &rarr;</span>
+        </a>
       </div>
 
       <p class="stack-footnote reveal">Per-app default theme. 18 presets, all switchable.</p>
@@ -431,13 +498,13 @@ import Base from '../layouts/Base.astro';
   </section>
 
   <!-- ═══════════════════════════════════════════════
-       ECOSYSTEM ROW — one stack, four apps
+       ECOSYSTEM ROW — the core four
   ═══════════════════════════════════════════════ -->
   <section class="ecosystem-section">
     <div class="container">
       <div class="section-header reveal">
         <p class="section-label">Architecture</p>
-        <h2 class="section-heading">One stack, four apps</h2>
+        <h2 class="section-heading">Four apps at the core</h2>
       </div>
       <div class="ecosystem-row">
         <div class="eco-step reveal">
@@ -542,7 +609,8 @@ import Base from '../layouts/Base.astro';
             only when you press Check for updates. Otherwise they contact only what
             the job needs: your indexers, TMDB for metadata, and any lists or
             notifications you set up. Haul also looks up its public IP to show
-            whether the VPN is working. All four apps are MIT licensed and built in the open.
+            whether the VPN is working. Hail and Ledger talk to Plex, and Morse to the
+            subtitle sites you use. Every app is MIT licensed and built in the open.
           </p>
         </div>
 
@@ -822,6 +890,21 @@ import Base from '../layouts/Base.astro';
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
+  }
+
+  .section-header--sub {
+    margin-top: 3.5rem;
+  }
+
+  .stack-subheading {
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .app-grid--three {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .stack-footnote {
