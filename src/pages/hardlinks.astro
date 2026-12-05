@@ -157,6 +157,7 @@ stat -c '%i %h %n' \\
         <pre class="terminal-body" set:html={hl(wrong)}></pre>
       </div>
       <ul class="points reveal">
+        <li><strong>Which apps this means.</strong> Pilot, Prism, Haul and Morse: the ones that read or write media files. Morse saves each subtitle next to its video, so it needs the library at the same path. Hail and Ledger never touch files and get no <code>/data</code> mount.</li>
         <li><strong>Same path in every app.</strong> Haul tells Pilot where a download is, and Pilot opens that path. If both see the folder at <code>/data</code>, the paths match and you need no remote path mappings.</li>
         <li><strong>If a hardlink can't be made,</strong> Pilot and Prism copy the file instead. Imports still work, but they're slow and use twice the space while the torrent seeds.</li>
         <li><strong>Permissions.</strong> The apps run as uid/gid 1000. Create the folder before the first start and give it to them, for example <code>sudo mkdir -p /srv/media &amp;&amp; sudo chown -R 1000:1000 /srv/media</code>. A folder Docker creates for you belongs to root, and downloads and imports fail.</li>

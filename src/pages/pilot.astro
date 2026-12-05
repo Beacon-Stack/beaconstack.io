@@ -83,7 +83,7 @@ import Base from '../layouts/Base.astro';
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
           </div>
           <h3>Integrations</h3>
-          <p>Indexers via Newznab and Torznab (the two standard search APIs the *arr ecosystem speaks), either configured locally or synced from Pulse. Download clients: Haul, qBittorrent, Deluge, Transmission, SABnzbd, NZBGet. Media servers: Plex, Jellyfin, Emby. Notifications: Discord, Slack, Telegram, Pushover, Gotify, ntfy, email, or another app's URL, set up once in Pulse or in Pilot itself.</p>
+          <p>Indexers via Newznab and Torznab (the two standard search APIs the *arr ecosystem speaks), either configured locally or synced from Pulse. Download clients: Haul, qBittorrent, Deluge, Transmission, SABnzbd, NZBGet. Media servers: Plex, Jellyfin, Emby. Subtitles: Morse, found through Pulse. Notifications: Discord, Slack, Telegram, Pushover, Gotify, ntfy, email, or another app's URL, set up once in Pulse or in Pilot itself.</p>
         </div>
 
         <div class="feature-card">
@@ -145,6 +145,16 @@ import Base from '../layouts/Base.astro';
         <div class="detail-card">
           <h3>Interactive search ranking</h3>
           <p>Releases sort by Quality &rarr; Revision (PROPER/REPACK) &rarr; Episode Count &rarr; age-aware log10 Seed Weight &rarr; Age. The Episode Count tier lifts season packs above individual episodes within the same quality tier, the way Sonarr's release comparer does. The Seed Weight tier — log<sub>10</sub> of the seed count, with an age cap on torrents older than a year — is what stops the 847-seeder, five-year-old release with zero actual peers from winning the sort.</p>
+        </div>
+
+        <div class="detail-card">
+          <h3>Subtitles through Morse</h3>
+          <p>After each import Pilot asks Pulse for a service with the <code>supports_subtitles</code> capability and sends it the file; that service is <a href="/morse" class="text-link">Morse</a>. Pilot also tells it when a file is renamed or removed. Nothing is configured in Pilot, the call runs in the background, and a failure is only logged, so subtitles never hold up an import. Without Pulse or Morse, nothing happens.</p>
+        </div>
+
+        <div class="detail-card">
+          <h3>Requests from Hail</h3>
+          <p>When a show request is approved in <a href="/hail" class="text-link">Hail</a>, Hail adds the series to Pilot through Pilot's own API, switches on the seasons asked for, and starts a search for them. It uses Pilot's library and that library's default quality profile, and counts the request as ready once every aired episode in those seasons has a file.</p>
         </div>
 
         <div class="detail-card">

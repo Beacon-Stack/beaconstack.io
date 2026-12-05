@@ -30,11 +30,11 @@ import Base from '../layouts/Base.astro';
 
         <!-- Subtitle -->
         <p class="hero-sub">
-          TV, movies, and BitTorrent — each app works standalone, and all
-          three share indexers, quality profiles, download clients, and
-          media-handling settings through Pulse when you want them to. Around
-          them: subtitles, requests, and watch history. Every app ships its own
-          compose file: run one, or all seven.
+          TV, movies, BitTorrent, subtitles, requests, and watch history. Pilot,
+          Prism, and Haul share indexers, quality profiles, download clients, and
+          media-handling settings through Pulse, and Pulse is how Morse, Hail,
+          and Ledger find the rest. Every app ships its own compose file: run
+          one, or all seven.
         </p>
 
         <!-- CTA buttons -->
@@ -95,7 +95,7 @@ import Base from '../layouts/Base.astro';
   </section>
 
   <!-- ═══════════════════════════════════════════════
-       WHAT'S IN THE STACK — the core four, then the three around the library
+       WHAT'S IN THE STACK — seven cards in two groups
   ═══════════════════════════════════════════════ -->
   <section class="stack-section" id="what-is-the-stack">
     <div class="container">
@@ -104,10 +104,11 @@ import Base from '../layouts/Base.astro';
         <h2 class="section-heading">Seven apps, one config layer</h2>
         <p class="section-lead">
           Pilot, Prism, and Haul each run independently with local configuration.
-          Pulse is the hub that lets all three share one indexer list (the search
+          Pulse is the hub that lets them share one indexer list (the search
           APIs that catalog releases), one set of quality profiles (ranked rules
           for what to grab), one download client — Haul registers itself — and a
-          common media-handling settings namespace.
+          common media-handling settings namespace. Morse, Hail, and Ledger
+          register with Pulse too, and that is how the apps find each other.
         </p>
       </div>
 
@@ -215,9 +216,9 @@ import Base from '../layouts/Base.astro';
       <div class="section-header section-header--sub reveal">
         <h3 class="stack-subheading">Around the library</h3>
         <p class="section-lead">
-          Three newer apps for what happens around the library: subtitles, requests from the
-          people you share with, and a record of what gets watched. All three are in early
-          development; each page says what works today.
+          Subtitles, requests from the people you share with, and a record of what gets
+          watched. Morse, Hail, and Ledger are in early development; each page says what
+          works today.
         </p>
       </div>
 
@@ -301,6 +302,13 @@ import Base from '../layouts/Base.astro';
             entry so Pilot and Prism find it without anyone copying an API key.
           </p>
           <p class="section-lead" style="margin-top:0.75rem;">
+            Pulse is also the address book. After an import, Pilot asks Pulse who
+            handles subtitles and sends the file to Morse. When you approve a
+            request, Hail asks Pulse where Prism and Pilot are and hands the title
+            to the right one. Ledger registers so other apps can look it up; it
+            reads what was watched from your Plex server.
+          </p>
+          <p class="section-lead" style="margin-top:0.75rem;">
             Pulse isn't Beacon-only. Any Go service can join through the client SDK
             at <code>pkg/sdk</code> — register, discover peers, pull assigned
             indexers, and read shared config with one client instance.
@@ -308,72 +316,79 @@ import Base from '../layouts/Base.astro';
         </div>
 
         <div class="flow-anim-wrap reveal">
-          <div class="anim-panel" role="img" aria-label="Diagram: Pilot, Prism, and Haul connected to Pulse with animated data flows">
-            <svg class="hub-svg" viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <!-- Lines -->
-              <line x1="106" y1="50" x2="140" y2="120" class="hub-line"/>
-              <line x1="254" y1="50" x2="220" y2="120" class="hub-line"/>
-              <line x1="180" y1="232" x2="180" y2="178" class="hub-line"/>
+          <div class="anim-panel" role="img" aria-label="Diagram: Pilot, Prism, Haul, Morse, Hail, and Ledger each connected to Pulse. Hail also sends approved requests to Pilot and Prism, Pilot sends imported files to Morse for subtitles, and Pilot and Prism send downloads to Haul.">
+            <svg class="hub-svg" viewBox="0 0 460 396" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Spokes: every app registers with Pulse -->
+              <path d="M 118,136 L 170,182" class="hub-line"/>
+              <path d="M 342,136 L 290,182" class="hub-line"/>
+              <path d="M 230,60 L 230,170" class="hub-line"/>
+              <path d="M 110,262 L 170,216" class="hub-line"/>
+              <path d="M 350,262 L 290,216" class="hub-line"/>
+              <path d="M 230,332 L 230,228" class="hub-line"/>
+
+              <!-- Direct calls between apps, once Pulse has said where they are -->
+              <path d="M 182,42 C 140,48 104,66 88,90" class="hub-line hub-line--call"/>
+              <path d="M 278,42 C 320,48 356,66 372,90" class="hub-line hub-line--call"/>
+              <path d="M 62,136 L 62,250" class="hub-line hub-line--call"/>
+              <path d="M 94,136 C 120,230 160,300 182,340" class="hub-line hub-line--call"/>
+              <path d="M 366,136 C 340,230 300,300 278,340" class="hub-line hub-line--call"/>
 
               <!-- Center: Pulse -->
-              <rect x="120" y="120" width="120" height="58" rx="6" class="node-pulse"/>
-              <text x="180" y="145" class="node-label-main">Pulse</text>
-              <text x="180" y="163" class="node-label-sub">control plane · :9696</text>
+              <rect x="170" y="170" width="120" height="58" rx="6" class="node-pulse"/>
+              <text x="230" y="195" class="node-label-main">Pulse</text>
+              <text x="230" y="213" class="node-label-sub">control plane · :9696</text>
 
-              <!-- Pilot top-left -->
-              <rect x="22" y="22" width="88" height="46" rx="6" class="node-app"/>
-              <text x="66" y="42" class="node-label-app">Pilot</text>
-              <text x="66" y="58" class="node-label-app-sub">TV · :8383</text>
+              <rect x="182" y="14" width="96" height="46" rx="6" class="node-app"/>
+              <text x="230" y="34" class="node-label-app">Hail</text>
+              <text x="230" y="50" class="node-label-app-sub">Requests · :8686</text>
+              <rect x="30" y="90" width="96" height="46" rx="6" class="node-app"/>
+              <text x="78" y="110" class="node-label-app">Pilot</text>
+              <text x="78" y="126" class="node-label-app-sub">TV · :8383</text>
+              <rect x="334" y="90" width="96" height="46" rx="6" class="node-app"/>
+              <text x="382" y="110" class="node-label-app">Prism</text>
+              <text x="382" y="126" class="node-label-app-sub">Movies · :8282</text>
+              <rect x="14" y="250" width="96" height="46" rx="6" class="node-app"/>
+              <text x="62" y="270" class="node-label-app">Morse</text>
+              <text x="62" y="286" class="node-label-app-sub">Subtitles · :8585</text>
+              <rect x="350" y="250" width="96" height="46" rx="6" class="node-app"/>
+              <text x="398" y="270" class="node-label-app">Ledger</text>
+              <text x="398" y="286" class="node-label-app-sub">Watched · :8787</text>
+              <rect x="182" y="332" width="96" height="46" rx="6" class="node-app"/>
+              <text x="230" y="352" class="node-label-app">Haul</text>
+              <text x="230" y="368" class="node-label-app-sub">BitTorrent · :8484</text>
 
-              <!-- Prism top-right -->
-              <rect x="250" y="22" width="88" height="46" rx="6" class="node-app"/>
-              <text x="294" y="42" class="node-label-app">Prism</text>
-              <text x="294" y="58" class="node-label-app-sub">Movies · :8282</text>
-
-              <!-- Haul bottom -->
-              <rect x="136" y="232" width="88" height="46" rx="6" class="node-app"/>
-              <text x="180" y="252" class="node-label-app">Haul</text>
-              <text x="180" y="268" class="node-label-app-sub">BitTorrent · :8484</text>
-
-              <!-- Animated dots: heartbeat Pilot → Pulse -->
-              <circle class="dot-hb" r="4">
-                <animateMotion dur="2.8s" repeatCount="indefinite" begin="0s">
-                  <mpath href="#p-pilot-pulse"/>
-                </animateMotion>
-              </circle>
-              <!-- Config Pulse → Pilot -->
-              <circle class="dot-cfg" r="4">
-                <animateMotion dur="2.8s" repeatCount="indefinite" begin="1.4s">
-                  <mpath href="#p-pulse-pilot"/>
-                </animateMotion>
-              </circle>
-
-              <!-- Heartbeat Prism → Pulse -->
-              <circle class="dot-hb" r="4">
-                <animateMotion dur="3.2s" repeatCount="indefinite" begin="0.6s">
-                  <mpath href="#p-prism-pulse"/>
-                </animateMotion>
-              </circle>
-              <!-- Config Pulse → Prism -->
-              <circle class="dot-cfg" r="4">
-                <animateMotion dur="3.2s" repeatCount="indefinite" begin="1.9s">
-                  <mpath href="#p-pulse-prism"/>
-                </animateMotion>
-              </circle>
-
-              <!-- Haul registers with Pulse — auto-creates the download-client entry -->
-              <circle class="dot-stall" r="3.5">
-                <animateMotion dur="4.0s" repeatCount="indefinite" begin="1.2s">
-                  <mpath href="#p-haul-pulse"/>
-                </animateMotion>
-              </circle>
+              <!-- Heartbeats: every app to Pulse -->
+              <circle class="dot-hb" r="4"><animateMotion dur="2.8s" repeatCount="indefinite" begin="0s"><mpath href="#p-pilot-pulse"/></animateMotion></circle>
+              <circle class="dot-hb" r="4"><animateMotion dur="3.2s" repeatCount="indefinite" begin="0.6s"><mpath href="#p-prism-pulse"/></animateMotion></circle>
+              <circle class="dot-hb" r="4"><animateMotion dur="3.4s" repeatCount="indefinite" begin="1.0s"><mpath href="#p-hail-pulse"/></animateMotion></circle>
+              <circle class="dot-hb" r="4"><animateMotion dur="3.0s" repeatCount="indefinite" begin="1.7s"><mpath href="#p-morse-pulse"/></animateMotion></circle>
+              <circle class="dot-hb" r="4"><animateMotion dur="3.6s" repeatCount="indefinite" begin="0.3s"><mpath href="#p-ledger-pulse"/></animateMotion></circle>
+              <!-- Config: Pulse to Pilot and Prism -->
+              <circle class="dot-cfg" r="4"><animateMotion dur="2.8s" repeatCount="indefinite" begin="1.4s"><mpath href="#p-pulse-pilot"/></animateMotion></circle>
+              <circle class="dot-cfg" r="4"><animateMotion dur="3.2s" repeatCount="indefinite" begin="1.9s"><mpath href="#p-pulse-prism"/></animateMotion></circle>
+              <!-- Haul registers with Pulse, which creates the download-client entry -->
+              <circle class="dot-stall" r="3.5"><animateMotion dur="4.0s" repeatCount="indefinite" begin="1.2s"><mpath href="#p-haul-pulse"/></animateMotion></circle>
+              <!-- App to app: requests, subtitles, downloads -->
+              <circle class="dot-call" r="3.5"><animateMotion dur="4.4s" repeatCount="indefinite" begin="0.4s"><mpath href="#p-hail-pilot"/></animateMotion></circle>
+              <circle class="dot-call" r="3.5"><animateMotion dur="4.4s" repeatCount="indefinite" begin="2.6s"><mpath href="#p-hail-prism"/></animateMotion></circle>
+              <circle class="dot-call" r="3.5"><animateMotion dur="3.8s" repeatCount="indefinite" begin="1.5s"><mpath href="#p-pilot-morse"/></animateMotion></circle>
+              <circle class="dot-call" r="3.5"><animateMotion dur="5.0s" repeatCount="indefinite" begin="0.9s"><mpath href="#p-pilot-haul"/></animateMotion></circle>
+              <circle class="dot-call" r="3.5"><animateMotion dur="5.0s" repeatCount="indefinite" begin="3.2s"><mpath href="#p-prism-haul"/></animateMotion></circle>
 
               <defs>
-                <path id="p-pilot-pulse" d="M 106,50 C 118,80 130,100 140,120" fill="none"/>
-                <path id="p-pulse-pilot" d="M 140,120 C 130,100 118,80 106,50" fill="none"/>
-                <path id="p-prism-pulse" d="M 254,50 C 242,80 230,100 220,120" fill="none"/>
-                <path id="p-pulse-prism" d="M 220,120 C 230,100 242,80 254,50" fill="none"/>
-                <path id="p-haul-pulse" d="M 180,232 L 180,178" fill="none"/>
+                <path id="p-pilot-pulse" d="M 118,136 L 170,182" fill="none"/>
+                <path id="p-pulse-pilot" d="M 170,182 L 118,136" fill="none"/>
+                <path id="p-prism-pulse" d="M 342,136 L 290,182" fill="none"/>
+                <path id="p-pulse-prism" d="M 290,182 L 342,136" fill="none"/>
+                <path id="p-hail-pulse" d="M 230,60 L 230,170" fill="none"/>
+                <path id="p-morse-pulse" d="M 110,262 L 170,216" fill="none"/>
+                <path id="p-ledger-pulse" d="M 350,262 L 290,216" fill="none"/>
+                <path id="p-haul-pulse" d="M 230,332 L 230,228" fill="none"/>
+                <path id="p-hail-pilot" d="M 182,42 C 140,48 104,66 88,90" fill="none"/>
+                <path id="p-hail-prism" d="M 278,42 C 320,48 356,66 372,90" fill="none"/>
+                <path id="p-pilot-morse" d="M 62,136 L 62,250" fill="none"/>
+                <path id="p-pilot-haul" d="M 94,136 C 120,230 160,300 182,340" fill="none"/>
+                <path id="p-prism-haul" d="M 366,136 C 340,230 300,300 278,340" fill="none"/>
               </defs>
             </svg>
 
@@ -389,6 +404,10 @@ import Base from '../layouts/Base.astro';
               <span class="legend-item">
                 <span class="legend-dot legend-dot--stall"></span>
                 Haul registers (auto-wired download client)
+              </span>
+              <span class="legend-item">
+                <span class="legend-dot legend-dot--call"></span>
+                app to app: requests, subtitles, downloads
               </span>
             </div>
           </div>
@@ -498,13 +517,13 @@ import Base from '../layouts/Base.astro';
   </section>
 
   <!-- ═══════════════════════════════════════════════
-       ECOSYSTEM ROW — the core four
+       ECOSYSTEM ROW — one stack, seven apps
   ═══════════════════════════════════════════════ -->
   <section class="ecosystem-section">
     <div class="container">
       <div class="section-header reveal">
         <p class="section-label">Architecture</p>
-        <h2 class="section-heading">Four apps at the core</h2>
+        <h2 class="section-heading">One stack, seven apps</h2>
       </div>
       <div class="ecosystem-row">
         <div class="eco-step reveal">
@@ -551,6 +570,42 @@ import Base from '../layouts/Base.astro';
           <span class="eco-name">Haul</span>
           <span class="eco-caption">BitTorrent</span>
         </div>
+
+        <div class="eco-line reveal" aria-hidden="true"></div>
+
+        <div class="eco-step reveal">
+          <div class="eco-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2" ry="2"/><line x1="6" y1="14" x2="10" y2="14"/><line x1="13" y1="14" x2="18" y2="14"/>
+            </svg>
+          </div>
+          <span class="eco-name">Morse</span>
+          <span class="eco-caption">Subtitles</span>
+        </div>
+
+        <div class="eco-line reveal" aria-hidden="true"></div>
+
+        <div class="eco-step reveal">
+          <div class="eco-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+          </div>
+          <span class="eco-name">Hail</span>
+          <span class="eco-caption">Requests</span>
+        </div>
+
+        <div class="eco-line reveal" aria-hidden="true"></div>
+
+        <div class="eco-step reveal">
+          <div class="eco-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>
+            </svg>
+          </div>
+          <span class="eco-name">Ledger</span>
+          <span class="eco-caption">Watch history</span>
+        </div>
       </div>
     </div>
   </section>
@@ -591,8 +646,10 @@ import Base from '../layouts/Base.astro';
           </div>
           <h3>Standalone or connected</h3>
           <p>
-            Pilot, Prism, and Haul each run fine with local config. Pulse is purely additive
-            — bring it in when you're ready for the shared layer.
+            Pilot, Prism, Haul, and Ledger each run fine on their own, and Morse can be
+            searched by hand. Pulse is additive — bring it in when you're ready for
+            the shared layer. Two things need it: Hail, to find Prism and Pilot, and
+            Pilot sending files to Morse.
           </p>
         </div>
 
@@ -609,8 +666,8 @@ import Base from '../layouts/Base.astro';
             only when you press Check for updates. Otherwise they contact only what
             the job needs: your indexers, TMDB for metadata, and any lists or
             notifications you set up. Haul also looks up its public IP to show
-            whether the VPN is working. Hail and Ledger talk to Plex, and Morse to the
-            subtitle sites you use. Every app is MIT licensed and built in the open.
+            whether the VPN is working. Hail asks plex.tv who is signing in, Ledger
+            reads your Plex server, and Morse talks to the subtitle sites you use. Every app is MIT licensed and built in the open.
           </p>
         </div>
 
@@ -629,8 +686,8 @@ import Base from '../layouts/Base.astro';
         <p class="section-lead">
           Like Sonarr and Radarr, each app ships its own compose file. Run the ones you want;
           the <a href="/install" class="text-link">install guide</a> shows how to connect them.
-          Every app gets the same folder at <code>/data</code>, so imports are instant
-          hardlinks and no app needs path mappings.
+          Every app that touches files gets the same folder at <code>/data</code>, so imports
+          are instant hardlinks and no app needs path mappings.
         </p>
       </div>
 
@@ -642,8 +699,8 @@ import Base from '../layouts/Base.astro';
             <code class="compose-file">One app</code>
           </div>
           <p class="compose-desc">
-            Each repo has a compose file with two settings: a config folder and your
-            <code>/data</code> folder. Pilot and Prism create their library and default
+            Each repo has a compose file with a config folder to set and, for the apps
+            that touch files, your <code>/data</code> folder. Pilot and Prism create their library and default
             quality profiles on first start.
           </p>
         </a>
@@ -666,7 +723,8 @@ import Base from '../layouts/Base.astro';
           </div>
           <p class="compose-desc">
             Pulse, Pilot, Prism and Haul sharing one key. Add indexers once in Pulse;
-            Haul registers itself as everyone's download client.
+            Haul registers itself as everyone's download client. Morse, Hail and
+            Ledger join with the same key.
           </p>
         </a>
 
@@ -1043,6 +1101,7 @@ import Base from '../layouts/Base.astro';
 
   /* SVG node styles */
   .hub-line {
+    fill: none;
     stroke: var(--color-border-2);
     stroke-width: 1.5;
     stroke-dasharray: 4 4;
@@ -1111,6 +1170,17 @@ import Base from '../layouts/Base.astro';
     filter: drop-shadow(0 0 3px #fbbf24);
   }
 
+  .hub-line--call {
+    fill: none;
+    stroke: rgba(96,165,250,0.4);
+    stroke-dasharray: 2 5;
+  }
+
+  .dot-call {
+    fill: #60a5fa;
+    filter: drop-shadow(0 0 3px #60a5fa);
+  }
+
   .hub-legend {
     display: flex;
     justify-content: center;
@@ -1137,6 +1207,7 @@ import Base from '../layouts/Base.astro';
   .legend-dot--hb    { background-color: #10b981; box-shadow: 0 0 5px #10b981; }
   .legend-dot--cfg   { background-color: #9898b0; }
   .legend-dot--stall { background-color: #fbbf24; }
+  .legend-dot--call  { background-color: #60a5fa; }
 
   /* ── Register section ───────────────────────────────── */
   .register-section {
@@ -1523,7 +1594,8 @@ import Base from '../layouts/Base.astro';
     .flow-layout,
     .register-layout,
     .start-inner {
-      grid-template-columns: 1fr;
+      /* minmax(0, …) lets a column shrink below its widest code block. */
+      grid-template-columns: minmax(0, 1fr);
       gap: 2.5rem;
     }
 
@@ -1583,6 +1655,23 @@ import Base from '../layouts/Base.astro';
 
     .eco-line {
       display: none;
+    }
+
+    .reg-anim {
+      flex-direction: column;
+    }
+
+    .reg-arrows {
+      display: none;
+    }
+
+    .reg-col {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .reg-code {
+      overflow-x: auto;
     }
   }
 </style>

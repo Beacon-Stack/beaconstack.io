@@ -375,7 +375,9 @@ PULSE_SERVER_EXTERNAL_URL: http://192.168.1.10:9696
         <p class="section-label">Before you start</p>
         <h2 class="section-heading">One folder for media and downloads</h2>
         <p class="section-lead">
-          Give every app the <em>same</em> host folder, mounted at <code>/data</code>. The
+          Give every app that touches files (Pilot, Prism, Haul and Morse) the <em>same</em>
+          host folder, mounted at <code>/data</code>. Hail and Ledger never touch your files and
+          need only a config folder. The
           apps create this layout inside it: the <code>media</code> folders on first start, the
           <code>torrents</code> folders with the first download.
         </p>
@@ -506,7 +508,7 @@ PULSE_SERVER_EXTERNAL_URL: http://192.168.1.10:9696
         <h2 class="section-heading">Subtitles, requests and watch history</h2>
         <p class="section-lead">
           <a href="/morse" class="text-link">Morse</a>, <a href="/hail" class="text-link">Hail</a> and
-          <a href="/ledger" class="text-link">Ledger</a> are separate apps in early development.
+          <a href="/ledger" class="text-link">Ledger</a> are in early development.
           Add any of them to the full stack with the same key.
         </p>
       </div>
@@ -587,7 +589,7 @@ PULSE_SERVER_EXTERNAL_URL: http://192.168.1.10:9696
       </div>
       <ol class="steps reveal">
         <li>Download each app's compose file (links at the top of this page) into its own folder.</li>
-        <li>In each one, set the two host paths. The <code>/data</code> path must be the <em>same</em> folder in every file.</li>
+        <li>In each one, set the host paths: a config folder, and <code>/data</code> where the file has one. The <code>/data</code> path must be the <em>same</em> folder in every file that has it.</li>
         <li>To connect the apps, fill in the settings each file marks as optional. With Pulse, set <code>*_PULSE_URL</code> to <code>http://pulse:9696</code>, the API key, and <code>ADVERTISE_HOST</code> to the service's name (<code>pilot</code>, <code>haul</code>…); in Pulse's file set <code>PULSE_SERVER_EXTERNAL_URL</code> to <code>http://pulse:9696</code>. Without Pulse, add Haul in Pilot's Settings as <code>http://haul:8484</code>.</li>
         <li>Run <code>docker compose up -d</code> next to the top-level file. To add an app later, add its line and run it again.</li>
       </ol>
