@@ -41,7 +41,7 @@ import Base from '../layouts/Base.astro';
       <div class="section-header reveal">
         <p class="section-label">Features</p>
         <h2 class="section-heading">What Morse does today</h2>
-        <p class="section-lead">Morse is in early development. The engine works and Pilot asks it for subtitles after each import; Prism does not yet. Language profiles, the wanted queue, history and the blocklist are reached through the API and have no pages in the web UI yet.</p>
+        <p class="section-lead">Morse is in early development. The engine works, and Pilot and Prism ask it for subtitles after each import. Language profiles, the wanted queue, history and the blocklist are reached through the API and have no pages in the web UI yet.</p>
       </div>
       <div class="feature-grid reveal">
         <div class="feature-card">
@@ -84,7 +84,7 @@ import Base from '../layouts/Base.astro';
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
           </div>
           <h3>Follows renames</h3>
-          <p>When a video is renamed its subtitles are renamed with it, and a removed video stops being tracked. Pilot tells Morse about both.</p>
+          <p>When a video is renamed its subtitles are renamed with it, and a removed video stops being tracked. Pilot and Prism tell Morse about both.</p>
         </div>
       </div>
     </div>
@@ -103,8 +103,8 @@ import Base from '../layouts/Base.astro';
           <p>Gestdown (Addic7ed's catalogue) covers TV episodes and needs no account. OpenSubtitles.com covers episodes and movies with your own free account, and Morse waits out its daily download quota. Podnapisi.NET is included but has not been checked against the live site. The OpenSubtitles integration has not been run against the live service either.</p>
         </div>
         <div class="detail-card">
-          <h3>How Pilot uses it</h3>
-          <p>After each import Pilot looks Morse up in Pulse by the <code>supports_subtitles</code> capability and asks for that file. Nothing is configured in Pilot, and a failed call never holds up an import. Without Pulse, or with no Morse registered, nothing happens.</p>
+          <h3>How Pilot and Prism use it</h3>
+          <p>After each import Pilot and Prism look Morse up in Pulse by the <code>supports_subtitles</code> capability and ask for that file. Nothing is configured in either, and a failed call never holds up an import. Without Pulse, or with no Morse registered, nothing happens.</p>
         </div>
         <div class="detail-card">
           <h3>Same paths</h3>
@@ -132,7 +132,7 @@ import Base from '../layouts/Base.astro';
       <div class="section-header reveal">
         <p class="section-label">Install</p>
         <h2 class="section-heading">Getting started with Morse</h2>
-        <p class="section-lead">Morse needs the same <code>/data</code> folder as Pilot and Prism. To have Pilot ask it for subtitles, connect both to <a href="/pulse" class="text-link">Pulse</a>.</p>
+        <p class="section-lead">Morse needs the same <code>/data</code> folder as Pilot and Prism. To have Pilot and Prism ask it for subtitles, connect them all to <a href="/pulse" class="text-link">Pulse</a>.</p>
       </div>
       <div class="terminal reveal" style="max-width:680px;">
         <div class="terminal-bar">
@@ -167,7 +167,7 @@ import Base from '../layouts/Base.astro';
             <tr><td><code>/config</code></td><td>—</td><td><strong>Required mount.</strong> Morse's database and settings. Keep it on a local disk.</td></tr>
             <tr><td><code>/data</code></td><td>—</td><td><strong>Required mount.</strong> The same folder Pilot and Prism get at <code>/data</code>. Must be writable by uid 1000.</td></tr>
             <tr><td><code>MORSE_MEDIA_ROOTS</code></td><td><code>/data</code></td><td>Folders Morse may write subtitles into, comma-separated, as Pilot and Prism see them.</td></tr>
-            <tr><td><code>MORSE_PULSE_URL</code></td><td>—</td><td>Pulse address. With it, Morse registers so Pilot can find it.</td></tr>
+            <tr><td><code>MORSE_PULSE_URL</code></td><td>—</td><td>Pulse address. With it, Morse registers so Pilot and Prism can find it.</td></tr>
             <tr><td><code>MORSE_PULSE_API_KEY</code></td><td>—</td><td>Pulse's API key, needed with <code>MORSE_PULSE_URL</code>.</td></tr>
             <tr><td><code>ADVERTISE_HOST</code></td><td><code>container hostname</code></td><td>Address other apps use to reach Morse: <code>morse</code> in one compose file, or the host's IP across separate ones.</td></tr>
             <tr><td><code>MORSE_OPENSUBTITLES_API_KEY</code></td><td><code>built in</code></td><td>Application key for OpenSubtitles.com, replacing the one built into Morse.</td></tr>
