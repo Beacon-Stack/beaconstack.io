@@ -149,6 +149,11 @@ import Base from '../layouts/Base.astro';
         </div>
 
         <div class="detail-card">
+          <h3>Subtitles through Morse</h3>
+          <p>After each import Prism asks Pulse for a service with the <code>supports_subtitles</code> capability and sends it the file; that service is <a href="/morse" class="text-link">Morse</a>. Prism also tells it when a file is renamed or removed. Nothing is configured in Prism, the call runs in the background, and a failure is only logged, so subtitles never hold up an import. Without Pulse or Morse, nothing happens.</p>
+        </div>
+
+        <div class="detail-card">
           <h3>Requests from Hail</h3>
           <p>When a movie request is approved in <a href="/hail" class="text-link">Hail</a>, Hail adds the movie to Prism through Prism's own API, monitored, and starts a search at once. It uses Prism's library and that library's default quality profile, and counts the request as ready once Prism has the file. Hail finds Prism through Pulse.</p>
         </div>

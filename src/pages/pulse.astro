@@ -91,7 +91,7 @@ import Base from '../layouts/Base.astro';
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
           </div>
           <h3>Go client SDK</h3>
-          <p>A drop-in SDK at <code>pkg/sdk</code> for any Go service. Register with retry backoff, auto-heartbeat on a 30-second tick, discover peers by type or capability, pull assigned indexers, and read shared config — all with one client instance. Discovery is how Pilot finds Morse for subtitles and how Hail finds Prism and Pilot: each lookup returns the address and API key to call.</p>
+          <p>A drop-in SDK at <code>pkg/sdk</code> for any Go service. Register with retry backoff, auto-heartbeat on a 30-second tick, discover peers by type or capability, pull assigned indexers, and read shared config — all with one client instance. Discovery is how Pilot and Prism find Morse for subtitles and how Hail finds Prism and Pilot: each lookup returns the address and API key to call.</p>
         </div>
 
       </div>
@@ -178,7 +178,7 @@ clients,  _ := client.DiscoverByType(ctx, <span class="syn-string">"download-cli
       <div class="section-header reveal">
         <p class="section-label">Install</p>
         <h2 class="section-heading">Getting started with Pulse</h2>
-        <p class="section-lead">Pulse is optional for Pilot, Prism, Haul and Ledger, which run on their own. Add it to manage indexers, quality profiles and download clients in one place. Hail needs it to find Prism and Pilot, and Pilot needs it to find Morse. The <a href="/install#full-stack" class="text-link">install guide</a> has a full-stack example.</p>
+        <p class="section-lead">Pulse is optional for Pilot, Prism, Haul and Ledger, which run on their own. Add it to manage indexers, quality profiles and download clients in one place. Hail needs it to find Prism and Pilot, and Pilot and Prism need it to find Morse. The <a href="/install#full-stack" class="text-link">install guide</a> has a full-stack example.</p>
       </div>
       <div class="terminal reveal" style="max-width:680px;">
         <div class="terminal-bar">

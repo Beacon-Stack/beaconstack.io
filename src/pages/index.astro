@@ -236,7 +236,7 @@ import Base from '../layouts/Base.astro';
             </div>
           </div>
           <p class="app-desc">
-            Finds subtitles for your videos, saves them next to each file, and keeps looking for the ones it could not find yet. Pilot asks it after every import.
+            Finds subtitles for your videos, saves them next to each file, and keeps looking for the ones it could not find yet. Pilot and Prism ask it after every import.
           </p>
           <span class="app-port">:8585</span>
           <span class="app-link">Deep dive &rarr;</span>
@@ -302,8 +302,8 @@ import Base from '../layouts/Base.astro';
             entry so Pilot and Prism find it without anyone copying an API key.
           </p>
           <p class="section-lead" style="margin-top:0.75rem;">
-            Pulse is also the address book. After an import, Pilot asks Pulse who
-            handles subtitles and sends the file to Morse. When you approve a
+            Pulse is also the address book. After an import, Pilot or Prism asks Pulse
+            who handles subtitles and sends the file to Morse. When you approve a
             request, Hail asks Pulse where Prism and Pilot are and hands the title
             to the right one. Ledger registers so other apps can look it up; it
             reads what was watched from your Plex server.
@@ -316,79 +316,82 @@ import Base from '../layouts/Base.astro';
         </div>
 
         <div class="flow-anim-wrap reveal">
-          <div class="anim-panel" role="img" aria-label="Diagram: Pilot, Prism, Haul, Morse, Hail, and Ledger each connected to Pulse. Hail also sends approved requests to Pilot and Prism, Pilot sends imported files to Morse for subtitles, and Pilot and Prism send downloads to Haul.">
-            <svg class="hub-svg" viewBox="0 0 460 396" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <div class="anim-panel" role="img" aria-label="Diagram: Pilot, Prism, Haul, Morse, Hail, and Ledger each connected to Pulse. Hail also sends approved requests to Pilot and Prism, and Pilot and Prism each send downloads to Haul and imported files to Morse for subtitles.">
+            <svg class="hub-svg" viewBox="0 0 460 410" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <!-- Spokes: every app registers with Pulse -->
-              <path d="M 118,136 L 170,182" class="hub-line"/>
-              <path d="M 342,136 L 290,182" class="hub-line"/>
-              <path d="M 230,60 L 230,170" class="hub-line"/>
-              <path d="M 110,262 L 170,216" class="hub-line"/>
-              <path d="M 350,262 L 290,216" class="hub-line"/>
-              <path d="M 230,332 L 230,228" class="hub-line"/>
+              <path d="M 230,60 L 230,176" class="hub-line"/>
+              <path d="M 110,205 L 170,205" class="hub-line"/>
+              <path d="M 350,205 L 290,205" class="hub-line"/>
+              <path d="M 110,314 L 180,234" class="hub-line"/>
+              <path d="M 350,314 L 280,234" class="hub-line"/>
+              <path d="M 230,350 L 230,234" class="hub-line"/>
 
               <!-- Direct calls between apps, once Pulse has said where they are -->
-              <path d="M 182,42 C 140,48 104,66 88,90" class="hub-line hub-line--call"/>
-              <path d="M 278,42 C 320,48 356,66 372,90" class="hub-line hub-line--call"/>
-              <path d="M 62,136 L 62,250" class="hub-line hub-line--call"/>
-              <path d="M 94,136 C 120,230 160,300 182,340" class="hub-line hub-line--call"/>
-              <path d="M 366,136 C 340,230 300,300 278,340" class="hub-line hub-line--call"/>
+              <path d="M 182,37 C 110,40 66,100 62,182" class="hub-line hub-line--call"/>
+              <path d="M 278,37 C 350,40 394,100 398,182" class="hub-line hub-line--call"/>
+              <path d="M 50,228 L 50,306" class="hub-line hub-line--call"/>
+              <path d="M 410,228 L 410,306" class="hub-line hub-line--call"/>
+              <path d="M 84,228 C 120,300 260,280 350,338" class="hub-line hub-line--call"/>
+              <path d="M 376,228 C 340,300 200,280 110,338" class="hub-line hub-line--call"/>
 
               <!-- Center: Pulse -->
-              <rect x="170" y="170" width="120" height="58" rx="6" class="node-pulse"/>
-              <text x="230" y="195" class="node-label-main">Pulse</text>
-              <text x="230" y="213" class="node-label-sub">control plane · :9696</text>
+              <rect x="170" y="176" width="120" height="58" rx="6" class="node-pulse"/>
+              <text x="230" y="201" class="node-label-main">Pulse</text>
+              <text x="230" y="219" class="node-label-sub">control plane · :9696</text>
 
               <rect x="182" y="14" width="96" height="46" rx="6" class="node-app"/>
               <text x="230" y="34" class="node-label-app">Hail</text>
               <text x="230" y="50" class="node-label-app-sub">Requests · :8686</text>
-              <rect x="30" y="90" width="96" height="46" rx="6" class="node-app"/>
-              <text x="78" y="110" class="node-label-app">Pilot</text>
-              <text x="78" y="126" class="node-label-app-sub">TV · :8383</text>
-              <rect x="334" y="90" width="96" height="46" rx="6" class="node-app"/>
-              <text x="382" y="110" class="node-label-app">Prism</text>
-              <text x="382" y="126" class="node-label-app-sub">Movies · :8282</text>
-              <rect x="14" y="250" width="96" height="46" rx="6" class="node-app"/>
-              <text x="62" y="270" class="node-label-app">Morse</text>
-              <text x="62" y="286" class="node-label-app-sub">Subtitles · :8585</text>
-              <rect x="350" y="250" width="96" height="46" rx="6" class="node-app"/>
-              <text x="398" y="270" class="node-label-app">Ledger</text>
-              <text x="398" y="286" class="node-label-app-sub">Watched · :8787</text>
-              <rect x="182" y="332" width="96" height="46" rx="6" class="node-app"/>
-              <text x="230" y="352" class="node-label-app">Haul</text>
-              <text x="230" y="368" class="node-label-app-sub">BitTorrent · :8484</text>
+              <rect x="14" y="182" width="96" height="46" rx="6" class="node-app"/>
+              <text x="62" y="202" class="node-label-app">Pilot</text>
+              <text x="62" y="218" class="node-label-app-sub">TV · :8383</text>
+              <rect x="350" y="182" width="96" height="46" rx="6" class="node-app"/>
+              <text x="398" y="202" class="node-label-app">Prism</text>
+              <text x="398" y="218" class="node-label-app-sub">Movies · :8282</text>
+              <rect x="14" y="306" width="96" height="46" rx="6" class="node-app"/>
+              <text x="62" y="326" class="node-label-app">Haul</text>
+              <text x="62" y="342" class="node-label-app-sub">BitTorrent · :8484</text>
+              <rect x="350" y="306" width="96" height="46" rx="6" class="node-app"/>
+              <text x="398" y="326" class="node-label-app">Morse</text>
+              <text x="398" y="342" class="node-label-app-sub">Subtitles · :8585</text>
+              <rect x="182" y="350" width="96" height="46" rx="6" class="node-app"/>
+              <text x="230" y="370" class="node-label-app">Ledger</text>
+              <text x="230" y="386" class="node-label-app-sub">Watched · :8787</text>
 
               <!-- Heartbeats: every app to Pulse -->
-              <circle class="dot-hb" r="4"><animateMotion dur="2.8s" repeatCount="indefinite" begin="0s"><mpath href="#p-pilot-pulse"/></animateMotion></circle>
-              <circle class="dot-hb" r="4"><animateMotion dur="3.2s" repeatCount="indefinite" begin="0.6s"><mpath href="#p-prism-pulse"/></animateMotion></circle>
+              <circle class="dot-hb" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0s"><mpath href="#p-pilot-pulse"/></animateMotion></circle>
+              <circle class="dot-hb" r="4"><animateMotion dur="2.6s" repeatCount="indefinite" begin="0.6s"><mpath href="#p-prism-pulse"/></animateMotion></circle>
               <circle class="dot-hb" r="4"><animateMotion dur="3.4s" repeatCount="indefinite" begin="1.0s"><mpath href="#p-hail-pulse"/></animateMotion></circle>
               <circle class="dot-hb" r="4"><animateMotion dur="3.0s" repeatCount="indefinite" begin="1.7s"><mpath href="#p-morse-pulse"/></animateMotion></circle>
               <circle class="dot-hb" r="4"><animateMotion dur="3.6s" repeatCount="indefinite" begin="0.3s"><mpath href="#p-ledger-pulse"/></animateMotion></circle>
               <!-- Config: Pulse to Pilot and Prism -->
-              <circle class="dot-cfg" r="4"><animateMotion dur="2.8s" repeatCount="indefinite" begin="1.4s"><mpath href="#p-pulse-pilot"/></animateMotion></circle>
-              <circle class="dot-cfg" r="4"><animateMotion dur="3.2s" repeatCount="indefinite" begin="1.9s"><mpath href="#p-pulse-prism"/></animateMotion></circle>
+              <circle class="dot-cfg" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s"><mpath href="#p-pulse-pilot"/></animateMotion></circle>
+              <circle class="dot-cfg" r="4"><animateMotion dur="2.6s" repeatCount="indefinite" begin="1.9s"><mpath href="#p-pulse-prism"/></animateMotion></circle>
               <!-- Haul registers with Pulse, which creates the download-client entry -->
               <circle class="dot-stall" r="3.5"><animateMotion dur="4.0s" repeatCount="indefinite" begin="1.2s"><mpath href="#p-haul-pulse"/></animateMotion></circle>
               <!-- App to app: requests, subtitles, downloads -->
               <circle class="dot-call" r="3.5"><animateMotion dur="4.4s" repeatCount="indefinite" begin="0.4s"><mpath href="#p-hail-pilot"/></animateMotion></circle>
               <circle class="dot-call" r="3.5"><animateMotion dur="4.4s" repeatCount="indefinite" begin="2.6s"><mpath href="#p-hail-prism"/></animateMotion></circle>
-              <circle class="dot-call" r="3.5"><animateMotion dur="3.8s" repeatCount="indefinite" begin="1.5s"><mpath href="#p-pilot-morse"/></animateMotion></circle>
-              <circle class="dot-call" r="3.5"><animateMotion dur="5.0s" repeatCount="indefinite" begin="0.9s"><mpath href="#p-pilot-haul"/></animateMotion></circle>
-              <circle class="dot-call" r="3.5"><animateMotion dur="5.0s" repeatCount="indefinite" begin="3.2s"><mpath href="#p-prism-haul"/></animateMotion></circle>
+              <circle class="dot-call" r="3.5"><animateMotion dur="3.2s" repeatCount="indefinite" begin="1.5s"><mpath href="#p-pilot-haul"/></animateMotion></circle>
+              <circle class="dot-call" r="3.5"><animateMotion dur="3.2s" repeatCount="indefinite" begin="0.2s"><mpath href="#p-prism-morse"/></animateMotion></circle>
+              <circle class="dot-call" r="3.5"><animateMotion dur="5.2s" repeatCount="indefinite" begin="0.9s"><mpath href="#p-pilot-morse"/></animateMotion></circle>
+              <circle class="dot-call" r="3.5"><animateMotion dur="5.2s" repeatCount="indefinite" begin="3.4s"><mpath href="#p-prism-haul"/></animateMotion></circle>
 
               <defs>
-                <path id="p-pilot-pulse" d="M 118,136 L 170,182" fill="none"/>
-                <path id="p-pulse-pilot" d="M 170,182 L 118,136" fill="none"/>
-                <path id="p-prism-pulse" d="M 342,136 L 290,182" fill="none"/>
-                <path id="p-pulse-prism" d="M 290,182 L 342,136" fill="none"/>
-                <path id="p-hail-pulse" d="M 230,60 L 230,170" fill="none"/>
-                <path id="p-morse-pulse" d="M 110,262 L 170,216" fill="none"/>
-                <path id="p-ledger-pulse" d="M 350,262 L 290,216" fill="none"/>
-                <path id="p-haul-pulse" d="M 230,332 L 230,228" fill="none"/>
-                <path id="p-hail-pilot" d="M 182,42 C 140,48 104,66 88,90" fill="none"/>
-                <path id="p-hail-prism" d="M 278,42 C 320,48 356,66 372,90" fill="none"/>
-                <path id="p-pilot-morse" d="M 62,136 L 62,250" fill="none"/>
-                <path id="p-pilot-haul" d="M 94,136 C 120,230 160,300 182,340" fill="none"/>
-                <path id="p-prism-haul" d="M 366,136 C 340,230 300,300 278,340" fill="none"/>
+                <path id="p-hail-pulse" d="M 230,60 L 230,176" fill="none"/>
+                <path id="p-pilot-pulse" d="M 110,205 L 170,205" fill="none"/>
+                <path id="p-prism-pulse" d="M 350,205 L 290,205" fill="none"/>
+                <path id="p-haul-pulse" d="M 110,314 L 180,234" fill="none"/>
+                <path id="p-morse-pulse" d="M 350,314 L 280,234" fill="none"/>
+                <path id="p-ledger-pulse" d="M 230,350 L 230,234" fill="none"/>
+                <path id="p-pulse-pilot" d="M 170,205 L 110,205" fill="none"/>
+                <path id="p-pulse-prism" d="M 290,205 L 350,205" fill="none"/>
+                <path id="p-hail-pilot" d="M 182,37 C 110,40 66,100 62,182" fill="none"/>
+                <path id="p-hail-prism" d="M 278,37 C 350,40 394,100 398,182" fill="none"/>
+                <path id="p-pilot-haul" d="M 50,228 L 50,306" fill="none"/>
+                <path id="p-prism-morse" d="M 410,228 L 410,306" fill="none"/>
+                <path id="p-pilot-morse" d="M 84,228 C 120,300 260,280 350,338" fill="none"/>
+                <path id="p-prism-haul" d="M 376,228 C 340,300 200,280 110,338" fill="none"/>
               </defs>
             </svg>
 
@@ -649,7 +652,7 @@ import Base from '../layouts/Base.astro';
             Pilot, Prism, Haul, and Ledger each run fine on their own, and Morse can be
             searched by hand. Pulse is additive — bring it in when you're ready for
             the shared layer. Two things need it: Hail, to find Prism and Pilot, and
-            Pilot sending files to Morse.
+            Pilot and Prism sending files to Morse.
           </p>
         </div>
 
