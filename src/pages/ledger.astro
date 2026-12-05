@@ -1,0 +1,463 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Ledger — Watch history · The Beacon Stack"
+  description="Ledger reads the play history from your Plex server and keeps its own record: who watched which movie or episode, when, and on what."
+  active="ledger"
+>
+
+  <!-- Sub-hero -->
+  <section class="sub-hero">
+    <div class="sub-hero-glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="sub-hero-inner">
+        <span class="app-badge">Watch history</span>
+        <h1 class="app-title"><span class="gradient-text">Ledger</span></h1>
+        <p class="app-tagline">
+          What was watched, and by whom. Ledger reads the play history from your Plex server and keeps its own record of it: who played which movie or episode, when, and on what, with a dashboard that summarises it all.
+        </p>
+        <div class="app-actions">
+          <a href="https://github.com/beacon-stack/ledger" class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+            View on GitHub &rarr;
+          </a>
+          <a href="#install" class="btn btn--outline">Install</a>
+        </div>
+        <div class="app-meta">
+          <span class="meta-pill">Port :8787</span>
+          <span class="meta-pill">Go 1.25</span>
+          <span class="meta-pill">SQLite</span>
+          <span class="meta-pill">Early development</span>
+          <span class="meta-pill">MIT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature grid -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Features</p>
+        <h2 class="section-heading">What Ledger does today</h2>
+        <p class="section-lead">Ledger is in early development. It records completed plays and shows what is playing now. It does not yet record how far a stopped play got or how long a play really took, and Pilot and Prism do not use it yet. Plex is the only media server supported.</p>
+      </div>
+      <div class="feature-grid reveal">
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+          </div>
+          <h3>Dashboard</h3>
+          <p>What is playing right now, then for the last 7, 30 or 90 days or all time: plays and running time week by week, by day of the week and by hour, and the most watched shows and movies. Count by plays or by time.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h3>A page per person, movie and show</h3>
+          <p>One person's summary; who watched a movie and when; which episodes of a show have been played, and how often.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>History</h3>
+          <p>Every completed play of a movie or episode, newest first, with who watched it and on which player. Filter by person, by movies or episodes, or by title.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+          </div>
+          <h3>Kept after deletion</h3>
+          <p>A play's title, show, season and episode are copied when the play is first seen, so the record survives the file being removed from Plex.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </div>
+          <h3>Self-correcting</h3>
+          <p>New plays are picked up every five minutes. Once a day the whole history is read again and anything missed is added. A play is never stored twice.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Says when it can be trusted</h3>
+          <p><code>GET /api/v1/coverage</code> reports whether a server is connected, whether the last read worked and is recent, and how far back the record goes. Anything acting on &ldquo;this was never played&rdquo; should check it first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Technical</p>
+        <h2 class="section-heading">How it works</h2>
+      </div>
+      <div class="detail-grid reveal">
+        <div class="detail-card">
+          <h3>Where plays come from</h3>
+          <p>Plex's own history of completed plays, read over the network. Each play points at an item in Plex; Ledger looks the item up once to get its title, show, season, episode and ids, and keeps them.</p>
+        </div>
+        <div class="detail-card">
+          <h3>The owner&rsquo;s token</h3>
+          <p>Plex shows the play history only to the server's owner, so Ledger needs the owner's token. It is entered once under Settings &rarr; Media Server and is never returned by the API or written to the logs.</p>
+        </div>
+        <div class="detail-card">
+          <h3>Posters without the token</h3>
+          <p>Posters and backdrops come from Plex through Ledger, so the browser never needs the Plex token.</p>
+        </div>
+        <div class="detail-card">
+          <h3>What time watched means</h3>
+          <p>Plex's history has no durations, so time watched is the running time of what was finished. Plex can list one episode several times in an evening when it was stopped and resumed past the end; each is stored as Plex reports it.</p>
+        </div>
+        <div class="detail-card">
+          <h3>Pulse</h3>
+          <p>Ledger registers with Pulse as a <code>watch-tracker</code> with the <code>watch_history</code> capability, so other apps can find it. Pilot and Prism don't ask it anything yet.</p>
+        </div>
+        <div class="detail-card">
+          <h3>API</h3>
+          <p>REST API under <code>/api/v1/</code>: plays, people, stats, coverage and the server connection. Interactive docs at <code>/api/docs</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section class="section" id="install">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Install</p>
+        <h2 class="section-heading">Getting started with Ledger</h2>
+        <p class="section-lead">Ledger runs on its own. It needs network access to your Plex server and nothing else: it does not read your media files.</p>
+      </div>
+      <div class="terminal reveal" style="max-width:680px;">
+        <div class="terminal-bar">
+          <span class="terminal-dot terminal-dot--red"></span>
+          <span class="terminal-dot terminal-dot--yellow"></span>
+          <span class="terminal-dot terminal-dot--green"></span>
+          <span class="terminal-title">terminal</span>
+          <button class="terminal-copy-btn" type="button">Copy</button>
+        </div>
+        <pre class="terminal-body"><span class="syn-comment"># Get the compose file, then set its config path</span>
+<span class="syn-cmd">curl</span> <span class="syn-flag">-fsSLO</span> https://raw.githubusercontent.com/beacon-stack/ledger/main/docker/docker-compose.yml
+<span class="syn-cmd">docker compose up</span> <span class="syn-flag">-d</span></pre>
+      </div>
+      <p class="install-note reveal">Open <code>http://&lt;host&gt;:8787</code>, go to Settings &rarr; Media Server, and enter your Plex server's address and the owner's token. The first read of the whole history starts at once.</p>
+      <p class="install-note reveal">No login is needed from your own network, and connections from anywhere else are refused. To reach Ledger from outside, or to require a login from everyone, set a username and password under Settings &rarr; Security.</p>
+    </div>
+  </section>
+
+  <!-- Config table -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Configuration</p>
+        <h2 class="section-heading">Mounts and environment variables</h2>
+      </div>
+      <div class="config-table-wrap reveal">
+        <table class="config-table">
+          <thead>
+            <tr><th>Setting</th><th>Default</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/config</code></td><td>—</td><td><strong>Required mount.</strong> Ledger's database and settings. Keep it on a local disk.</td></tr>
+            <tr><td><code>LEDGER_PULSE_URL</code></td><td>—</td><td>Pulse address. Optional: with it, Ledger registers so other apps can find it.</td></tr>
+            <tr><td><code>LEDGER_PULSE_API_KEY</code></td><td>—</td><td>Pulse's API key, needed with <code>LEDGER_PULSE_URL</code>.</td></tr>
+            <tr><td><code>ADVERTISE_HOST</code></td><td><code>container hostname</code></td><td>Address other apps use to reach Ledger: <code>ledger</code> in one compose file, or the host's IP across separate ones.</td></tr>
+            <tr><td><code>LEDGER_AUTH_API_KEY</code></td><td><code>generated</code></td><td>API key for scripts and other apps.</td></tr>
+            <tr><td><code>LEDGER_AUTH_REQUIRED</code></td><td><code>disabled_for_local</code></td><td><code>enabled</code> makes every address log in.</td></tr>
+            <tr><td><code>LEDGER_SERVER_ALLOWED_HOSTS</code></td><td>—</td><td>Extra names Ledger may be opened under without a login, comma-separated, e.g. <code>ledger.example.com</code> behind a reverse proxy.</td></tr>
+            <tr><td><code>LEDGER_LOG_LEVEL</code></td><td><code>info</code></td><td><code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code>.</td></tr>
+            <tr><td><code>TZ</code></td><td><code>UTC</code></td><td>IANA timezone, e.g. <code>America/New_York</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .sub-hero {
+    position: relative;
+    padding: 100px 0 80px;
+    overflow: hidden;
+  }
+
+  .sub-hero-glow {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse at center, var(--color-accent-dim) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .sub-hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .app-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25em 0.75em;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background-color: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    color: var(--color-accent);
+    margin-bottom: 1.25rem;
+  }
+
+  .app-title {
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.0;
+    margin-bottom: 1.25rem;
+  }
+
+  .app-tagline {
+    font-size: 1.125rem;
+    color: var(--color-fg-2);
+    line-height: 1.75;
+    max-width: 52ch;
+    margin-bottom: 2rem;
+  }
+
+  .app-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .app-meta {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .meta-pill {
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    color: var(--color-fg-3);
+    background-color: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    padding: 0.2em 0.6em;
+    border-radius: 4px;
+  }
+
+  .section {
+    padding: 100px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section--alt {
+    background-color: var(--color-surface);
+  }
+
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .screenshot-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .screenshot {
+    background-color: var(--color-surface-2);
+    border: 1px solid var(--color-border-2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  .screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .screenshot figcaption {
+    font-size: 0.75rem;
+    color: var(--color-fg-3);
+    padding: 0.625rem 0.875rem;
+    border-top: 1px solid var(--color-border-2);
+    background-color: var(--color-surface-1);
+    line-height: 1.5;
+  }
+
+  .screenshot-grid--two {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .detail-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1.5rem;
+  }
+
+  .detail-card h3 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-fg);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.625rem;
+  }
+
+  .detail-card p {
+    font-size: 0.875rem;
+    color: var(--color-fg-2);
+    line-height: 1.65;
+  }
+
+  .detail-card code {
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+  }
+
+  .config-table-wrap {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--color-border-2);
+  }
+
+  .config-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .config-table thead tr {
+    background-color: var(--color-surface-2);
+    border-bottom: 1px solid var(--color-border-2);
+  }
+
+  .config-table th {
+    padding: 0.875rem 1.25rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--color-fg-3);
+    white-space: nowrap;
+  }
+
+  .config-table td {
+    padding: 0.75rem 1.25rem;
+    color: var(--color-fg-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .config-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .config-table tbody tr:nth-child(even) td {
+    background-color: rgba(255,255,255,0.02);
+  }
+
+  .config-table td code {
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    font-size: 0.85em;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+
+  .install-note {
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--color-fg-2);
+  }
+
+  .install-note code {
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+  }
+
+  .text-link {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .section-lead code {
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+  }
+
+  @media (max-width: 900px) {
+    .sub-hero { padding: 80px 0 64px; }
+    .feature-grid,
+    .screenshot-grid { grid-template-columns: repeat(2, 1fr); }
+    .detail-grid { grid-template-columns: 1fr; }
+    .section { padding: 64px 0; }
+  }
+
+  @media (max-width: 600px) {
+    .feature-grid,
+    .screenshot-grid,
+    .detail-grid { grid-template-columns: 1fr; }
+  }
+</style>

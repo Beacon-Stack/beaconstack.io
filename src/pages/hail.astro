@@ -1,0 +1,487 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Hail — Requests · The Beacon Stack"
+  description="Hail is where the people who watch your Plex library ask for movies and shows. The owner approves, and Prism and Pilot fetch them."
+  active="hail"
+>
+
+  <!-- Sub-hero -->
+  <section class="sub-hero">
+    <div class="sub-hero-glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="sub-hero-inner">
+        <span class="app-badge">Requests</span>
+        <h1 class="app-title"><span class="gradient-text">Hail</span></h1>
+        <p class="app-tagline">
+          Where the people who watch your library ask for movies and shows. They sign in with Plex, search, and ask; you approve; Prism and Pilot fetch it, and the request shows when it is ready to watch.
+        </p>
+        <div class="app-actions">
+          <a href="https://github.com/beacon-stack/hail" class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+            View on GitHub &rarr;
+          </a>
+          <a href="#install" class="btn btn--outline">Install</a>
+        </div>
+        <div class="app-meta">
+          <span class="meta-pill">Port :8686</span>
+          <span class="meta-pill">Go 1.25</span>
+          <span class="meta-pill">SQLite</span>
+          <span class="meta-pill">Early development</span>
+          <span class="meta-pill">MIT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature grid -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Features</p>
+        <h2 class="section-heading">What Hail does today</h2>
+        <p class="section-lead">Hail is in early development. Signing in, searching and asking for movies and shows work today. Telling people when something is ready is not built yet: they see it on their Requests page.</p>
+      </div>
+      <div class="feature-grid reveal">
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h3>Sign in with Plex</h3>
+          <p>Nobody gets an account or a password here. A person signs in with their Plex account and is let in when that account owns, or has been given access to, your Plex server.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h3>One search box</h3>
+          <p>Movies and shows together, each marked with what your library already has: nothing, added, some episodes, or ready to watch. The home page lists what is trending and coming soon.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </div>
+          <h3>Ask by season</h3>
+          <p>A movie is one click, with an optional note. For a show, tick the seasons you want, or every season, which also brings new ones as they come out. Seasons already here or already being fetched can't be ticked.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>The owner decides</h3>
+          <p>Requests wait until an admin approves or declines them, with a reason the person sees. An admin's own requests go straight through. A second person asking for the same title joins the first request.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
+          <h3>Handed to Prism and Pilot</h3>
+          <p>An approved movie is added to Prism and searched for at once; an approved show is added to Pilot with the chosen seasons switched on. The request reads &ldquo;being fetched&rdquo;, then &ldquo;ready to watch&rdquo;.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>People</h3>
+          <p>Admins see who has signed in, and can make someone an admin or block them. Everyone else can search and ask, and nothing more.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Interface</p>
+        <h2 class="section-heading">Screenshots</h2>
+      </div>
+      <div class="screenshot-grid reveal">
+        <figure class="screenshot">
+          <img src="/screenshots/hail/01-search.png" alt="Hail search for dune: a grid of movie and show posters, one marked Added" loading="lazy" width="1440" height="900" />
+          <figcaption>Search: movies and shows together, marked with what the library has</figcaption>
+        </figure>
+        <figure class="screenshot">
+          <img src="/screenshots/hail/02-show.png" alt="Hail show page with a season list and a tick box per season" loading="lazy" width="1440" height="900" />
+          <figcaption>A show: tick the seasons you want, or every season</figcaption>
+        </figure>
+        <figure class="screenshot">
+          <img src="/screenshots/hail/03-requests.png" alt="Hail requests page listing two requests marked Ready to watch" loading="lazy" width="1440" height="900" />
+          <figcaption>Requests: who asked, who approved, and where each one stands</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Technical</p>
+        <h2 class="section-heading">How it works</h2>
+      </div>
+      <div class="detail-grid reveal">
+        <div class="detail-card">
+          <h3>Who gets in</h3>
+          <p>Unlike the other Beacon apps, nobody is let in for being on your network: Hail is meant for people who are not you. Every page and API route needs a Plex sign-in, or the API key for scripts.</p>
+        </div>
+        <div class="detail-card">
+          <h3>First sign-in sets it up</h3>
+          <p>The first person to sign in must own a Plex server and must be on the same network as Hail. That makes the app theirs and fixes which Plex server it serves. Until then nobody else can sign in.</p>
+        </div>
+        <div class="detail-card">
+          <h3>What it keeps</h3>
+          <p>Each person's Plex account number and name, and their sessions. Hail asks plex.tv who is signing in and which servers they can use, then forgets the Plex token: none is stored. It never touches media files.</p>
+        </div>
+        <div class="detail-card">
+          <h3>Finding Prism and Pilot</h3>
+          <p>Hail finds both through Pulse, so it needs Pulse. If one of them is down, the other half of search still works. A request goes to that app's library and its default quality profile; each must have exactly one library for now.</p>
+        </div>
+        <div class="detail-card">
+          <h3>When a request is ready</h3>
+          <p>A movie is ready when Prism has its file. A show is ready when every episode that has aired, in the seasons asked for, has a file. If Prism or Pilot won't take a title, the admin sees why and can try again.</p>
+        </div>
+        <div class="detail-card">
+          <h3>API</h3>
+          <p>REST API under <code>/api/v1/</code>, with interactive docs at <code>/api/docs</code> for admins. Scripts send the API key as <code>X-Api-Key</code>; it acts as an admin, and cannot make requests of its own.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section class="section section--alt" id="install">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Install</p>
+        <h2 class="section-heading">Getting started with Hail</h2>
+        <p class="section-lead">Hail needs <a href="/pulse" class="text-link">Pulse</a>, with <a href="/prism" class="text-link">Prism</a> for movies, <a href="/pilot" class="text-link">Pilot</a> for shows, or both. It needs a Plex server and access to plex.tv, and no access to your media files.</p>
+      </div>
+      <div class="terminal reveal" style="max-width:680px;">
+        <div class="terminal-bar">
+          <span class="terminal-dot terminal-dot--red"></span>
+          <span class="terminal-dot terminal-dot--yellow"></span>
+          <span class="terminal-dot terminal-dot--green"></span>
+          <span class="terminal-title">terminal</span>
+          <button class="terminal-copy-btn" type="button">Copy</button>
+        </div>
+        <pre class="terminal-body"><span class="syn-comment"># Get the compose file, then set its config path and Pulse settings</span>
+<span class="syn-cmd">curl</span> <span class="syn-flag">-fsSLO</span> https://raw.githubusercontent.com/beacon-stack/hail/main/docker/docker-compose.yml
+<span class="syn-cmd">docker compose up</span> <span class="syn-flag">-d</span></pre>
+      </div>
+      <p class="install-note reveal">From a device on the same network as Hail, open <code>http://&lt;host&gt;:8686</code> and sign in with the Plex account that owns your server. That first sign-in sets it up.</p>
+      <p class="install-note reveal">After that, anyone you have shared the server with in Plex can sign in, from anywhere Hail is reachable. To put it on the internet, put it behind a reverse proxy with HTTPS and set <code>HAIL_SERVER_TRUSTED_PROXIES</code> to the proxy's address.</p>
+    </div>
+  </section>
+
+  <!-- Config table -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Configuration</p>
+        <h2 class="section-heading">Mounts and environment variables</h2>
+      </div>
+      <div class="config-table-wrap reveal">
+        <table class="config-table">
+          <thead>
+            <tr><th>Setting</th><th>Default</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/config</code></td><td>—</td><td><strong>Required mount.</strong> Hail's database and settings. Keep it on a local disk.</td></tr>
+            <tr><td><code>HAIL_PULSE_URL</code></td><td>—</td><td>Pulse address. Hail finds Prism and Pilot through it.</td></tr>
+            <tr><td><code>HAIL_PULSE_API_KEY</code></td><td>—</td><td>Pulse's API key, needed with <code>HAIL_PULSE_URL</code>.</td></tr>
+            <tr><td><code>ADVERTISE_HOST</code></td><td><code>container hostname</code></td><td>Address Pulse uses to reach Hail: <code>hail</code> in one compose file, or the host's IP across separate ones.</td></tr>
+            <tr><td><code>HAIL_PLEX_SERVER</code></td><td>—</td><td>Name of the Plex server to serve. Only needed when your Plex account owns more than one; set it before the first sign-in.</td></tr>
+            <tr><td><code>HAIL_SERVER_TRUSTED_PROXIES</code></td><td>—</td><td>Address of your reverse proxy, so Hail sees each visitor's real address behind it.</td></tr>
+            <tr><td><code>HAIL_AUTH_API_KEY</code></td><td><code>generated</code></td><td>API key for scripts. It acts as an admin.</td></tr>
+            <tr><td><code>HAIL_LOG_LEVEL</code></td><td><code>info</code></td><td><code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code>.</td></tr>
+            <tr><td><code>TZ</code></td><td><code>UTC</code></td><td>IANA timezone, e.g. <code>America/New_York</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .sub-hero {
+    position: relative;
+    padding: 100px 0 80px;
+    overflow: hidden;
+  }
+
+  .sub-hero-glow {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse at center, var(--color-accent-dim) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .sub-hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .app-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25em 0.75em;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background-color: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    color: var(--color-accent);
+    margin-bottom: 1.25rem;
+  }
+
+  .app-title {
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.0;
+    margin-bottom: 1.25rem;
+  }
+
+  .app-tagline {
+    font-size: 1.125rem;
+    color: var(--color-fg-2);
+    line-height: 1.75;
+    max-width: 52ch;
+    margin-bottom: 2rem;
+  }
+
+  .app-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .app-meta {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .meta-pill {
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    color: var(--color-fg-3);
+    background-color: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    padding: 0.2em 0.6em;
+    border-radius: 4px;
+  }
+
+  .section {
+    padding: 100px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section--alt {
+    background-color: var(--color-surface);
+  }
+
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .screenshot-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .screenshot {
+    background-color: var(--color-surface-2);
+    border: 1px solid var(--color-border-2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  .screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .screenshot figcaption {
+    font-size: 0.75rem;
+    color: var(--color-fg-3);
+    padding: 0.625rem 0.875rem;
+    border-top: 1px solid var(--color-border-2);
+    background-color: var(--color-surface-1);
+    line-height: 1.5;
+  }
+
+  .screenshot-grid--two {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .detail-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1.5rem;
+  }
+
+  .detail-card h3 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-fg);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.625rem;
+  }
+
+  .detail-card p {
+    font-size: 0.875rem;
+    color: var(--color-fg-2);
+    line-height: 1.65;
+  }
+
+  .detail-card code {
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+  }
+
+  .config-table-wrap {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--color-border-2);
+  }
+
+  .config-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .config-table thead tr {
+    background-color: var(--color-surface-2);
+    border-bottom: 1px solid var(--color-border-2);
+  }
+
+  .config-table th {
+    padding: 0.875rem 1.25rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--color-fg-3);
+    white-space: nowrap;
+  }
+
+  .config-table td {
+    padding: 0.75rem 1.25rem;
+    color: var(--color-fg-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .config-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .config-table tbody tr:nth-child(even) td {
+    background-color: rgba(255,255,255,0.02);
+  }
+
+  .config-table td code {
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    font-size: 0.85em;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+
+  .install-note {
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--color-fg-2);
+  }
+
+  .install-note code {
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+  }
+
+  .text-link {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .section-lead code {
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+  }
+
+  @media (max-width: 900px) {
+    .sub-hero { padding: 80px 0 64px; }
+    .feature-grid,
+    .screenshot-grid { grid-template-columns: repeat(2, 1fr); }
+    .detail-grid { grid-template-columns: 1fr; }
+    .section { padding: 64px 0; }
+  }
+
+  @media (max-width: 600px) {
+    .feature-grid,
+    .screenshot-grid,
+    .detail-grid { grid-template-columns: 1fr; }
+  }
+</style>

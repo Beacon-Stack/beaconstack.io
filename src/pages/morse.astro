@@ -1,0 +1,465 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Morse — Subtitles · The Beacon Stack"
+  description="Morse finds and downloads subtitles for the videos Pilot and Prism manage, and saves them next to each video."
+  active="morse"
+>
+
+  <!-- Sub-hero -->
+  <section class="sub-hero">
+    <div class="sub-hero-glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="sub-hero-inner">
+        <span class="app-badge">Subtitles</span>
+        <h1 class="app-title"><span class="gradient-text">Morse</span></h1>
+        <p class="app-tagline">
+          Subtitles for the stack. Morse finds and downloads subtitles for your videos and saves them next to each file, then keeps looking for the ones it could not find yet. Inspired by Bazarr.
+        </p>
+        <div class="app-actions">
+          <a href="https://github.com/beacon-stack/morse" class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+            View on GitHub &rarr;
+          </a>
+          <a href="#install" class="btn btn--outline">Install</a>
+        </div>
+        <div class="app-meta">
+          <span class="meta-pill">Port :8585</span>
+          <span class="meta-pill">Go 1.25</span>
+          <span class="meta-pill">SQLite</span>
+          <span class="meta-pill">Early development</span>
+          <span class="meta-pill">MIT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature grid -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Features</p>
+        <h2 class="section-heading">What Morse does today</h2>
+        <p class="section-lead">Morse is in early development. The engine works and Pilot asks it for subtitles after each import; Prism does not yet. Language profiles, the wanted queue, history and the blocklist are reached through the API and have no pages in the web UI yet.</p>
+      </div>
+      <div class="feature-grid reveal">
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h3>Search and download</h3>
+          <p>Scored results from every provider, best match first. The chosen subtitle is converted to UTF-8 and saved as <code>&lt;video name&gt;.&lt;language&gt;.srt</code> beside the video.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3>Language profiles</h3>
+          <p>Which languages a video should have, and how good a match must be before it is downloaded automatically: 90% for episodes and 70% for movies by default. Nothing is downloaded automatically until you create one.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </div>
+          <h3>A queue that keeps trying</h3>
+          <p>For each missing language Morse downloads the best match above the threshold. Otherwise it retries after 1 hour, then 3, 6, 12 and 24 hours, 3 days, then weekly.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3>Knows what is already there</h3>
+          <p>Subtitle files beside the video and text tracks inside it count as present, so they are not fetched again. Image tracks (PGS, VobSub) don't count. An existing subtitle file is never replaced by the queue.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          </div>
+          <h3>History and blocklist</h3>
+          <p>A log of what was downloaded, and &ldquo;never pick this subtitle again&rdquo;, which removes it and searches for another.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <h3>Follows renames</h3>
+          <p>When a video is renamed its subtitles are renamed with it, and a removed video stops being tracked. Pilot tells Morse about both.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Technical</p>
+        <h2 class="section-heading">How it works</h2>
+      </div>
+      <div class="detail-grid reveal">
+        <div class="detail-card">
+          <h3>Providers</h3>
+          <p>Gestdown (Addic7ed's catalogue) covers TV episodes and needs no account. OpenSubtitles.com covers episodes and movies with your own free account, and Morse waits out its daily download quota. Podnapisi.NET is included but has not been checked against the live site. The OpenSubtitles integration has not been run against the live service either.</p>
+        </div>
+        <div class="detail-card">
+          <h3>How Pilot uses it</h3>
+          <p>After each import Pilot looks Morse up in Pulse by the <code>supports_subtitles</code> capability and asks for that file. Nothing is configured in Pilot, and a failed call never holds up an import. Without Pulse, or with no Morse registered, nothing happens.</p>
+        </div>
+        <div class="detail-card">
+          <h3>Same paths</h3>
+          <p>Morse writes each subtitle next to its video, so it needs the same media folder as Pilot and Prism, mounted at the same path (<code>/data</code>). It only reads videos and writes subtitles inside <code>MORSE_MEDIA_ROOTS</code>.</p>
+        </div>
+        <div class="detail-card">
+          <h3>What counts as present</h3>
+          <p>A regional variant covers the plain language (<code>pt-BR</code> for <code>pt</code>). Forced subtitles are tracked separately from full ones. Hearing-impaired is a preference in a profile: such subtitles rank higher, and any subtitle in the language still counts.</p>
+        </div>
+        <div class="detail-card">
+          <h3>Your OpenSubtitles password</h3>
+          <p>Morse has to send it to OpenSubtitles, so it is stored as entered, in a database file only Morse's user can read. No API endpoint or log line returns it. Use a password you use nowhere else.</p>
+        </div>
+        <div class="detail-card">
+          <h3>API</h3>
+          <p>REST API under <code>/api/v1/</code>: search, download, language profiles, requests, wanted, history and blocklist. Interactive docs at <code>/api/docs</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section class="section" id="install">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Install</p>
+        <h2 class="section-heading">Getting started with Morse</h2>
+        <p class="section-lead">Morse needs the same <code>/data</code> folder as Pilot and Prism. To have Pilot ask it for subtitles, connect both to <a href="/pulse" class="text-link">Pulse</a>.</p>
+      </div>
+      <div class="terminal reveal" style="max-width:680px;">
+        <div class="terminal-bar">
+          <span class="terminal-dot terminal-dot--red"></span>
+          <span class="terminal-dot terminal-dot--yellow"></span>
+          <span class="terminal-dot terminal-dot--green"></span>
+          <span class="terminal-title">terminal</span>
+          <button class="terminal-copy-btn" type="button">Copy</button>
+        </div>
+        <pre class="terminal-body"><span class="syn-comment"># Get the compose file, then set its two paths</span>
+<span class="syn-cmd">curl</span> <span class="syn-flag">-fsSLO</span> https://raw.githubusercontent.com/beacon-stack/morse/main/docker/docker-compose.yml
+<span class="syn-cmd">docker compose up</span> <span class="syn-flag">-d</span></pre>
+      </div>
+      <p class="install-note reveal">Open <code>http://&lt;host&gt;:8585</code>. No login is needed from your own network; anyone else needs the username and password you set under Settings &rarr; Security.</p>
+      <p class="install-note reveal">Automatic downloads start once a language profile exists. There is no page for that yet, so create it through the API: <code>POST /api/v1/language-profiles</code> with a name and the languages you want. The <a href="https://github.com/beacon-stack/morse#api-in-brief" class="text-link" target="_blank" rel="noopener noreferrer">README</a> has the commands.</p>
+    </div>
+  </section>
+
+  <!-- Config table -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Configuration</p>
+        <h2 class="section-heading">Mounts and environment variables</h2>
+      </div>
+      <div class="config-table-wrap reveal">
+        <table class="config-table">
+          <thead>
+            <tr><th>Setting</th><th>Default</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/config</code></td><td>—</td><td><strong>Required mount.</strong> Morse's database and settings. Keep it on a local disk.</td></tr>
+            <tr><td><code>/data</code></td><td>—</td><td><strong>Required mount.</strong> The same folder Pilot and Prism get at <code>/data</code>. Must be writable by uid 1000.</td></tr>
+            <tr><td><code>MORSE_MEDIA_ROOTS</code></td><td><code>/data</code></td><td>Folders Morse may write subtitles into, comma-separated, as Pilot and Prism see them.</td></tr>
+            <tr><td><code>MORSE_PULSE_URL</code></td><td>—</td><td>Pulse address. With it, Morse registers so Pilot can find it.</td></tr>
+            <tr><td><code>MORSE_PULSE_API_KEY</code></td><td>—</td><td>Pulse's API key, needed with <code>MORSE_PULSE_URL</code>.</td></tr>
+            <tr><td><code>ADVERTISE_HOST</code></td><td><code>container hostname</code></td><td>Address other apps use to reach Morse: <code>morse</code> in one compose file, or the host's IP across separate ones.</td></tr>
+            <tr><td><code>MORSE_OPENSUBTITLES_API_KEY</code></td><td><code>built in</code></td><td>Application key for OpenSubtitles.com, replacing the one built into Morse.</td></tr>
+            <tr><td><code>MORSE_AUTH_API_KEY</code></td><td><code>generated</code></td><td>API key for scripts and other apps.</td></tr>
+            <tr><td><code>MORSE_AUTH_REQUIRED</code></td><td><code>disabled_for_local</code></td><td><code>enabled</code> makes every address log in.</td></tr>
+            <tr><td><code>MORSE_LOG_LEVEL</code></td><td><code>info</code></td><td><code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code>.</td></tr>
+            <tr><td><code>TZ</code></td><td><code>UTC</code></td><td>IANA timezone, e.g. <code>America/New_York</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .sub-hero {
+    position: relative;
+    padding: 100px 0 80px;
+    overflow: hidden;
+  }
+
+  .sub-hero-glow {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse at center, var(--color-accent-dim) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .sub-hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .app-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25em 0.75em;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background-color: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    color: var(--color-accent);
+    margin-bottom: 1.25rem;
+  }
+
+  .app-title {
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.0;
+    margin-bottom: 1.25rem;
+  }
+
+  .app-tagline {
+    font-size: 1.125rem;
+    color: var(--color-fg-2);
+    line-height: 1.75;
+    max-width: 52ch;
+    margin-bottom: 2rem;
+  }
+
+  .app-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .app-meta {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .meta-pill {
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    color: var(--color-fg-3);
+    background-color: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    padding: 0.2em 0.6em;
+    border-radius: 4px;
+  }
+
+  .section {
+    padding: 100px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section--alt {
+    background-color: var(--color-surface);
+  }
+
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .screenshot-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .screenshot {
+    background-color: var(--color-surface-2);
+    border: 1px solid var(--color-border-2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  .screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .screenshot figcaption {
+    font-size: 0.75rem;
+    color: var(--color-fg-3);
+    padding: 0.625rem 0.875rem;
+    border-top: 1px solid var(--color-border-2);
+    background-color: var(--color-surface-1);
+    line-height: 1.5;
+  }
+
+  .screenshot-grid--two {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .detail-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1.5rem;
+  }
+
+  .detail-card h3 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-fg);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.625rem;
+  }
+
+  .detail-card p {
+    font-size: 0.875rem;
+    color: var(--color-fg-2);
+    line-height: 1.65;
+  }
+
+  .detail-card code {
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+  }
+
+  .config-table-wrap {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--color-border-2);
+  }
+
+  .config-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .config-table thead tr {
+    background-color: var(--color-surface-2);
+    border-bottom: 1px solid var(--color-border-2);
+  }
+
+  .config-table th {
+    padding: 0.875rem 1.25rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--color-fg-3);
+    white-space: nowrap;
+  }
+
+  .config-table td {
+    padding: 0.75rem 1.25rem;
+    color: var(--color-fg-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .config-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .config-table tbody tr:nth-child(even) td {
+    background-color: rgba(255,255,255,0.02);
+  }
+
+  .config-table td code {
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    font-size: 0.85em;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+
+  .install-note {
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--color-fg-2);
+  }
+
+  .install-note code {
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+  }
+
+  .text-link {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .section-lead code {
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+  }
+
+  @media (max-width: 900px) {
+    .sub-hero { padding: 80px 0 64px; }
+    .feature-grid,
+    .screenshot-grid { grid-template-columns: repeat(2, 1fr); }
+    .detail-grid { grid-template-columns: 1fr; }
+    .section { padding: 64px 0; }
+  }
+
+  @media (max-width: 600px) {
+    .feature-grid,
+    .screenshot-grid,
+    .detail-grid { grid-template-columns: 1fr; }
+  }
+</style>
