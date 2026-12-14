@@ -159,6 +159,11 @@ import Base from '../layouts/Base.astro';
         </div>
 
         <div class="detail-card">
+          <h3>Removal requests from Atlas</h3>
+          <p>When you mark a file for removal in <a href="/atlas" class="text-link">Atlas</a>, Prism lists it on its Review page and does nothing until you approve it there. The file then goes to Prism's recycle bin; nothing is deleted outright, and approval is refused while no recycle bin is set. Prism keeps a record of each removed file, with Restore and Grab again. A movie whose last file was removed this way is held: Prism does not fetch it again until you ask.</p>
+        </div>
+
+        <div class="detail-card">
           <h3>Radarr migration</h3>
           <p>Imports from a running Radarr instance in one pass. Open Settings → Import, enter the Radarr URL and API key, preview, and select categories. Supported: quality profiles, libraries, indexers, download clients, and movies with monitoring state.</p>
         </div>
@@ -364,6 +369,11 @@ import Base from '../layouts/Base.astro';
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
+  }
+
+  /* An odd last card takes the whole row. */
+  .detail-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .detail-card {
