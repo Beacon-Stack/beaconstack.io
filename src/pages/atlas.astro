@@ -1,0 +1,469 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Atlas — Library browser · The Beacon Stack"
+  description="Atlas lists every file in the libraries Pilot and Prism manage: its tracks, its size, whether an app tracks it, what you have twice, and where the disk space goes. It changes no file."
+  active="atlas"
+>
+
+  <!-- Sub-hero -->
+  <section class="sub-hero">
+    <div class="sub-hero-glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="sub-hero-inner">
+        <span class="app-badge">Library browser</span>
+        <h1 class="app-title"><span class="gradient-text">Atlas</span></h1>
+        <p class="app-tagline">
+          What is actually on the disk. Atlas lists every file in the libraries Pilot and Prism manage: its video, audio and subtitle tracks, its size, and whether an app tracks it. It shows what you have twice and where the space goes, and it changes no file.
+        </p>
+        <div class="app-actions">
+          <a href="https://github.com/beacon-stack/atlas" class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+            View on GitHub &rarr;
+          </a>
+          <a href="#install" class="btn btn--outline">Install</a>
+        </div>
+        <div class="app-meta">
+          <span class="meta-pill">Port :8888</span>
+          <span class="meta-pill">Go 1.25</span>
+          <span class="meta-pill">SQLite</span>
+          <span class="meta-pill">Early development</span>
+          <span class="meta-pill">MIT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature grid -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Features</p>
+        <h2 class="section-heading">What Atlas does today</h2>
+        <p class="section-lead">Atlas is in early development. It reads and reports, and does not change, rename or remove any file. Not built yet: a list of files that need attention, spotting a re-packaged copy of the same video, filters by language, and any action on a file. HDR10+ is shown as HDR10.</p>
+      </div>
+      <div class="feature-grid reveal">
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Libraries</h3>
+          <p>The libraries Pilot and Prism manage, each with its file count, its size and whether its folder can be seen. A folder that could not be read is listed, and a library no app claims any more is kept until you say what to do with it.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h3>Browse</h3>
+          <p>Every file in one list. Search file names and titles; filter by library, kind of file, resolution, video codec, HDR, and whether an app tracks the file.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+          </div>
+          <h3>A page per file</h3>
+          <p>The container, the video track, and every audio and subtitle track, read with ffprobe. Size, which app tracks the file, and the file&rsquo;s other names when it is hard-linked.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </div>
+          <h3>Duplicates</h3>
+          <p>Titles you have more than once, and files that are identical. Atlas suggests which copy to keep: the one an app tracks, when there is one. Different cuts, the parts of a split film and remakes are not taken for copies. A group can be ignored.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+          </div>
+          <h3>Where the space goes</h3>
+          <p>Files and bytes by library, kind of file, resolution, codec, HDR, main audio track and container, plus the largest folders. A hard-linked file is counted once. Each bar opens Browse with that filter.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-chip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Changes no file</h3>
+          <p>The library is mounted read-only. Where you may want a file gone, Atlas shows the command to copy and run yourself, or asks the app that owns the file to put it up for review.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Technical</p>
+        <h2 class="section-heading">How it works</h2>
+      </div>
+      <div class="detail-grid reveal">
+        <div class="detail-card">
+          <h3>Finding the libraries</h3>
+          <p>Atlas registers with Pulse as a <code>library-manager</code> with the <code>library_inventory</code> capability, finds Pilot and Prism there, and asks each which libraries it manages. Without Pulse it has nothing to show.</p>
+        </div>
+        <div class="detail-card">
+          <h3>The scan</h3>
+          <p>When Atlas starts and then once a day, each library is walked and its files recorded. New videos are read with ffprobe, and a short fingerprint is taken: the size plus three 1&nbsp;MiB samples. Symlinks inside a library are not followed, and whole-disc copies (<code>BDMV</code>, <code>VIDEO_TS</code>, <code>.iso</code>) are left out.</p>
+        </div>
+        <div class="detail-card">
+          <h3>A share that is offline is not an empty library</h3>
+          <p>An unmounted share looks exactly like a library whose files were deleted. A file that is not found is first marked missing and leaves the list only when the next scan misses it too. When more than a fifth of a library disappears at once, nothing is marked and the library says why.</p>
+        </div>
+        <div class="detail-card">
+          <h3>Tracked or not</h3>
+          <p>Atlas reads the file lists of Pilot and Prism and matches by exact path, which is why it needs the media at the same path they use. A file its app has no record of gets a small tag, such as &ldquo;Not in Prism&rdquo;. If an app does not answer, the labels stay as they were.</p>
+        </div>
+        <div class="detail-card">
+          <h3>Removing a file</h3>
+          <p>For a file no app tracks, Atlas shows an <code>rm</code> command; for identical files it compares them in full with <code>cmp</code> first. A tracked file can be marked for removal: Pilot or Prism lists it on its Review page and moves it to its recycle bin only when you confirm there. This needs a Pilot newer than v0.2.1 or a Prism newer than v0.14.1, today the <code>:main</code> images.</p>
+        </div>
+        <div class="detail-card">
+          <h3>API</h3>
+          <p>REST API under <code>/api/v1/</code>: libraries, files, duplicates, reports and removal requests. Interactive docs at <code>/api/docs</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section class="section" id="install">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Install</p>
+        <h2 class="section-heading">Getting started with Atlas</h2>
+        <p class="section-lead">Atlas needs Pulse, with Pilot or Prism registered there, and the media folder those apps use, at the same path. The <a href="/install#extras" class="text-link">install guide</a> shows it added to the full stack.</p>
+      </div>
+      <div class="terminal reveal" style="max-width:680px;">
+        <div class="terminal-bar">
+          <span class="terminal-dot terminal-dot--red"></span>
+          <span class="terminal-dot terminal-dot--yellow"></span>
+          <span class="terminal-dot terminal-dot--green"></span>
+          <span class="terminal-title">terminal</span>
+          <button class="terminal-copy-btn" type="button">Copy</button>
+        </div>
+        <pre class="terminal-body"><span class="syn-comment"># Get the compose file, then set its two paths and the Pulse address</span>
+<span class="syn-cmd">curl</span> <span class="syn-flag">-fsSLO</span> https://raw.githubusercontent.com/beacon-stack/atlas/main/docker/docker-compose.yml
+<span class="syn-cmd">docker compose up</span> <span class="syn-flag">-d</span></pre>
+      </div>
+      <p class="install-note reveal">Open <code>http://&lt;host&gt;:8888</code>. The libraries appear once Atlas has registered with Pulse, and the first scan starts at once. Set <code>ATLAS_MEDIA_EXCLUDE</code> to your download folder so Atlas leaves it alone.</p>
+      <p class="install-note reveal">No login is needed from your own network, and connections from anywhere else are refused. To reach Atlas from outside, or to require a login from everyone, set a username and password under Settings &rarr; Security.</p>
+    </div>
+  </section>
+
+  <!-- Config table -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Configuration</p>
+        <h2 class="section-heading">Mounts and environment variables</h2>
+      </div>
+      <div class="config-table-wrap reveal">
+        <table class="config-table">
+          <thead>
+            <tr><th>Setting</th><th>Default</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/config</code></td><td>—</td><td><strong>Required mount.</strong> Atlas's database and settings. Keep it on a local disk.</td></tr>
+            <tr><td><code>/data</code></td><td>—</td><td><strong>Required mount.</strong> The folder Pilot and Prism have at <code>/data</code>, at the same path. Mount it read-only (<code>:ro</code>).</td></tr>
+            <tr><td><code>ATLAS_PULSE_URL</code></td><td>—</td><td>Pulse address. Atlas finds Pilot and Prism through Pulse, so it needs this.</td></tr>
+            <tr><td><code>ATLAS_PULSE_API_KEY</code></td><td>—</td><td>Pulse's API key.</td></tr>
+            <tr><td><code>ADVERTISE_HOST</code></td><td><code>container hostname</code></td><td>Address Pulse uses to reach Atlas: <code>atlas</code> in one compose file, or the host's IP across separate ones.</td></tr>
+            <tr><td><code>ATLAS_MEDIA_ROOTS</code></td><td><code>/data</code></td><td>Atlas never looks outside these folders. Comma-separated, as Pilot and Prism see them.</td></tr>
+            <tr><td><code>ATLAS_MEDIA_EXCLUDE</code></td><td>—</td><td>Folders inside the roots that Atlas must not read, such as <code>/data/torrents</code>.</td></tr>
+            <tr><td><code>ATLAS_SCAN_INTERVAL</code></td><td><code>24h</code></td><td>How often every library is scanned.</td></tr>
+            <tr><td><code>ATLAS_SCAN_STALL_TIMEOUT</code></td><td><code>2m</code></td><td>A scan gives up on a folder that stays silent this long, and records nothing for it.</td></tr>
+            <tr><td><code>ATLAS_SCAN_PROBE_WORKERS</code></td><td><code>2</code></td><td>How many files are read with ffprobe at the same time.</td></tr>
+            <tr><td><code>ATLAS_AUTH_API_KEY</code></td><td><code>generated</code></td><td>API key for scripts and other apps.</td></tr>
+            <tr><td><code>ATLAS_AUTH_REQUIRED</code></td><td><code>disabled_for_local</code></td><td><code>enabled</code> makes every address log in.</td></tr>
+            <tr><td><code>ATLAS_SERVER_ALLOWED_HOSTS</code></td><td>—</td><td>Extra names Atlas may be opened under without a login, comma-separated, e.g. <code>atlas.example.com</code> behind a reverse proxy.</td></tr>
+            <tr><td><code>ATLAS_LOG_LEVEL</code></td><td><code>info</code></td><td><code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code>.</td></tr>
+            <tr><td><code>TZ</code></td><td><code>UTC</code></td><td>IANA timezone, e.g. <code>America/New_York</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .sub-hero {
+    position: relative;
+    padding: 100px 0 80px;
+    overflow: hidden;
+  }
+
+  .sub-hero-glow {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse at center, var(--color-accent-dim) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .sub-hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .app-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25em 0.75em;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background-color: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    color: var(--color-accent);
+    margin-bottom: 1.25rem;
+  }
+
+  .app-title {
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.0;
+    margin-bottom: 1.25rem;
+  }
+
+  .app-tagline {
+    font-size: 1.125rem;
+    color: var(--color-fg-2);
+    line-height: 1.75;
+    max-width: 52ch;
+    margin-bottom: 2rem;
+  }
+
+  .app-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .app-meta {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .meta-pill {
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    color: var(--color-fg-3);
+    background-color: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    padding: 0.2em 0.6em;
+    border-radius: 4px;
+  }
+
+  .section {
+    padding: 100px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section--alt {
+    background-color: var(--color-surface);
+  }
+
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .screenshot-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .screenshot {
+    background-color: var(--color-surface-2);
+    border: 1px solid var(--color-border-2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  .screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .screenshot figcaption {
+    font-size: 0.75rem;
+    color: var(--color-fg-3);
+    padding: 0.625rem 0.875rem;
+    border-top: 1px solid var(--color-border-2);
+    background-color: var(--color-surface-1);
+    line-height: 1.5;
+  }
+
+  .screenshot-grid--two {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .detail-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1.5rem;
+  }
+
+  .detail-card h3 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-fg);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.625rem;
+  }
+
+  .detail-card p {
+    font-size: 0.875rem;
+    color: var(--color-fg-2);
+    line-height: 1.65;
+  }
+
+  .detail-card code {
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+  }
+
+  .config-table-wrap {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--color-border-2);
+  }
+
+  .config-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .config-table thead tr {
+    background-color: var(--color-surface-2);
+    border-bottom: 1px solid var(--color-border-2);
+  }
+
+  .config-table th {
+    padding: 0.875rem 1.25rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--color-fg-3);
+    white-space: nowrap;
+  }
+
+  .config-table td {
+    padding: 0.75rem 1.25rem;
+    color: var(--color-fg-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .config-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .config-table tbody tr:nth-child(even) td {
+    background-color: rgba(255,255,255,0.02);
+  }
+
+  .config-table td code {
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    font-size: 0.85em;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+
+  .install-note {
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--color-fg-2);
+  }
+
+  .install-note code {
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+  }
+
+  .text-link {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .section-lead code {
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent-glow);
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+  }
+
+  @media (max-width: 900px) {
+    .sub-hero { padding: 80px 0 64px; }
+    .feature-grid,
+    .screenshot-grid { grid-template-columns: repeat(2, 1fr); }
+    .detail-grid { grid-template-columns: 1fr; }
+    .section { padding: 64px 0; }
+  }
+
+  @media (max-width: 600px) {
+    .feature-grid,
+    .screenshot-grid,
+    .detail-grid { grid-template-columns: 1fr; }
+  }
+</style>
