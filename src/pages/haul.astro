@@ -149,6 +149,11 @@ import Base from '../layouts/Base.astro';
           <p>Each category has its own save folder: Pilot's downloads land in <code>tv</code>, Prism's in <code>movies</code>, and you can add your own. Each torrent's files are written straight to its category's folder. Pilot and Prism import from there.</p>
         </div>
 
+        <div class="detail-card">
+          <h3>Find a better release</h3>
+          <p>Any unfinished download that Pilot or Prism asked for has a Find a better release button, on its page and in the right-click menu; a stalled one has it in its banner. Haul asks the app that requested the download, and the app blocks this release, removes the torrent from Haul and grabs the best other release it finds. Downloaded data stays on disk. A torrent added by hand has no app to ask and gets no button.</p>
+        </div>
+
       </div>
     </div>
   </section>
@@ -359,6 +364,11 @@ import Base from '../layouts/Base.astro';
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
+  }
+
+  /* An odd last card takes the whole row. */
+  .detail-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .detail-card {
