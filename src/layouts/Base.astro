@@ -5,13 +5,13 @@ import { GA_MEASUREMENT_ID } from '../analytics';
 export interface Props {
   title: string;
   description?: string;
-  /** Active nav item: 'home' | 'pulse' | 'pilot' | 'prism' | 'haul' | 'morse' | 'hail' | 'ledger' | 'install' */
+  /** Active nav item: 'home' | 'pulse' | 'pilot' | 'prism' | 'haul' | 'morse' | 'hail' | 'ledger' | 'atlas' | 'install' */
   active?: string;
 }
 
 const {
   title,
-  description = 'Beacon is a set of seven self-hosted Go apps for home media servers — service registry, TV, movies, BitTorrent, subtitles, requests and watch history in one connected stack.',
+  description = 'Beacon is a set of eight self-hosted Go apps for home media servers — service registry, TV, movies, BitTorrent, subtitles, requests, watch history and a library browser in one connected stack.',
   active = '',
 } = Astro.props;
 
@@ -23,6 +23,7 @@ const nav = [
   { href: '/morse', label: 'Morse', key: 'morse' },
   { href: '/hail', label: 'Hail', key: 'hail' },
   { href: '/ledger', label: 'Ledger', key: 'ledger' },
+  { href: '/atlas', label: 'Atlas', key: 'atlas' },
   { href: '/install', label: 'Install', key: 'install' },
 ];
 ---
@@ -148,6 +149,7 @@ const nav = [
             <a href="/morse">Morse</a>
             <a href="/hail">Hail</a>
             <a href="/ledger">Ledger</a>
+            <a href="/atlas">Atlas</a>
             <a href="/install">Install</a>
             <a href="/hardlinks">Storage &amp; hardlinks</a>
           </div>
@@ -161,6 +163,7 @@ const nav = [
             <a href="https://github.com/beacon-stack/morse" target="_blank" rel="noopener noreferrer">morse</a>
             <a href="https://github.com/beacon-stack/hail" target="_blank" rel="noopener noreferrer">hail</a>
             <a href="https://github.com/beacon-stack/ledger" target="_blank" rel="noopener noreferrer">ledger</a>
+            <a href="https://github.com/beacon-stack/atlas" target="_blank" rel="noopener noreferrer">atlas</a>
           </div>
           <div class="footer-col">
             <span class="footer-col-label">About</span>

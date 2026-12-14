@@ -212,6 +212,23 @@ const extras = `
       ADVERTISE_HOST: ledger
     volumes:
       - /opt/beacon/ledger:/config  # no media folder needed
+
+  atlas:
+    <<: *pulse-client
+    image: ghcr.io/beacon-stack/atlas:latest
+    container_name: atlas
+    restart: unless-stopped
+    ports: ["8888:8888"]
+    environment:
+      TZ: UTC
+      ATLAS_MEDIA_ROOTS: /data
+      ATLAS_MEDIA_EXCLUDE: /data/torrents   # leave the downloads alone
+      ATLAS_PULSE_URL: http://pulse:9696
+      ATLAS_PULSE_API_KEY: \${BEACON_API_KEY}
+      ADVERTISE_HOST: atlas
+    volumes:
+      - /opt/beacon/atlas:/config
+      - /srv/media:/data:ro         # read-only: Atlas changes no file
 `;
 
 const vpn = `
@@ -320,6 +337,7 @@ include:
   # - morse/docker-compose.yml
   # - hail/docker-compose.yml
   # - ledger/docker-compose.yml
+  # - atlas/docker-compose.yml
 `;
 
 const separate = `
@@ -358,6 +376,7 @@ PULSE_SERVER_EXTERNAL_URL: http://192.168.1.10:9696
           <a href="https://github.com/beacon-stack/morse/blob/main/docker/docker-compose.yml" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Morse</a>
           <a href="https://github.com/beacon-stack/hail/blob/main/docker/docker-compose.yml" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Hail</a>
           <a href="https://github.com/beacon-stack/ledger/blob/main/docker/docker-compose.yml" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Ledger</a>
+          <a href="https://github.com/beacon-stack/atlas/blob/main/docker/docker-compose.yml" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Atlas</a>
         </div>
         <p class="install-note">Each link is that app's standalone compose file.</p>
         <p class="install-note">
@@ -376,7 +395,7 @@ PULSE_SERVER_EXTERNAL_URL: http://192.168.1.10:9696
         <h2 class="section-heading">One folder for media and downloads</h2>
         <p class="section-lead">
           Give every app that touches files (Pilot, Prism, Haul and Morse) the <em>same</em>
-          host folder, mounted at <code>/data</code>. Hail and Ledger never touch your files and
+          host folder, mounted at <code>/data</code>. Atlas gets it too, read-only. Hail and Ledger never touch your files and
           need only a config folder. The
           apps create this layout inside it: the <code>media</code> folders on first start, the
           <code>torrents</code> folders with the first download.
@@ -500,15 +519,15 @@ PULSE_SERVER_EXTERNAL_URL: http://192.168.1.10:9696
     </div>
   </section>
 
-  <!-- Subtitles, requests, watch history -->
+  <!-- Subtitles, requests, watch history, library browser -->
   <section class="section section--alt" id="extras">
     <div class="container narrow">
       <div class="section-header reveal">
         <p class="section-label">Adding to example 3</p>
-        <h2 class="section-heading">Subtitles, requests and watch history</h2>
+        <h2 class="section-heading">Subtitles, requests, watch history and the library browser</h2>
         <p class="section-lead">
-          <a href="/morse" class="text-link">Morse</a>, <a href="/hail" class="text-link">Hail</a> and
-          <a href="/ledger" class="text-link">Ledger</a> are in early development.
+          <a href="/morse" class="text-link">Morse</a>, <a href="/hail" class="text-link">Hail</a>,
+          <a href="/ledger" class="text-link">Ledger</a> and <a href="/atlas" class="text-link">Atlas</a> are in early development.
           Add any of them to the full stack with the same key.
         </p>
       </div>
@@ -526,6 +545,7 @@ PULSE_SERVER_EXTERNAL_URL: http://192.168.1.10:9696
         <li><strong>Morse</strong> (<code>:8585</code>) gets the same <code>/data</code> folder as Pilot and Prism. Pilot and Prism find it through Pulse and ask for subtitles after each import. Nothing is downloaded automatically until you create a language profile; see the <a href="/morse#install" class="text-link">Morse page</a>.</li>
         <li><strong>Hail</strong> (<code>:8686</code>) needs Pulse, to find Prism and Pilot. From a device on your network, sign in with the Plex account that owns your server; that sets it up.</li>
         <li><strong>Ledger</strong> (<code>:8787</code>) also runs without Pulse. Enter your Plex server's address and the owner's token under Settings → Media Server.</li>
+        <li><strong>Atlas</strong> (<code>:8888</code>) needs Pulse, to find Pilot and Prism, and the same <code>/data</code> folder they have, read-only. It lists their libraries on its own and scans them once a day.</li>
       </ul>
     </div>
   </section>
